@@ -28,7 +28,7 @@ export class NavigationBar {
 
   protected readonly navLinks: readonly NavLink[] = [
     { path: '/oferty', label: 'Oferty' },
-    { path: '/sprzedaj', label: 'Sprzedaj' },
+    { path: '/sprzedaj', label: 'Sprzedaj nieruchomość' },
     { path: '/kontakt', label: 'Kontakt' },
   ];
 

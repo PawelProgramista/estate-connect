@@ -39,7 +39,7 @@ describe('NavigationBar', () => {
 
     expect(desktopLinks).toEqual([
       { text: 'Oferty', href: '/oferty' },
-      { text: 'Sprzedaj', href: '/sprzedaj' },
+      { text: 'Sprzedaj nieruchomość', href: '/sprzedaj' },
       { text: 'Kontakt', href: '/kontakt' },
     ]);
     expect(navElement.querySelector('a[href="/admin"]')).toBeNull();
@@ -71,7 +71,7 @@ describe('NavigationBar', () => {
     }));
     expect(mobileLinks).toEqual([
       { text: 'Oferty', href: '/oferty' },
-      { text: 'Sprzedaj', href: '/sprzedaj' },
+      { text: 'Sprzedaj nieruchomość', href: '/sprzedaj' },
       { text: 'Kontakt', href: '/kontakt' },
     ]);
 
