@@ -31,9 +31,9 @@ describe('Footer', () => {
       { text: 'Instagram', href: '' },
       { text: 'Facebook', href: '' },
       { text: 'LinkedIn', href: '' },
-      { text: 'Oferty', href: '/oferty' },
-      { text: 'Sprzedaj nieruchomość', href: '/sprzedaj' },
-      { text: 'Kontakt', href: '/kontakt' },
+      { text: 'Oferty', href: '/offers' },
+      { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'Kontakt', href: '/contact' },
       { text: 'Polityka prywatności', href: '' },
       { text: 'Polityka cookies', href: '' },
     ]);

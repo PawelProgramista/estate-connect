@@ -6,7 +6,7 @@ import { ContactPage } from './features/contact/contact';
 
 export const routes: Routes = [
   {
-    path: 'oferty',
+    path: 'offers',
     component: OffersPage,
   },
   {
@@ -14,12 +14,12 @@ export const routes: Routes = [
     component: AdminPage,
   },
   {
-    path: 'sprzedaj',
+    path: 'sell',
     component: SellPage,
   },
   {
-    path: 'kontakt',
+    path: 'contact',
     component: ContactPage,
   },
-  { path: '', redirectTo: 'oferty', pathMatch: 'full' },
+  { path: '', redirectTo: 'offers', pathMatch: 'full' },
 ];

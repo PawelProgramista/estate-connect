@@ -27,9 +27,9 @@ export class NavigationBar {
   protected readonly isMobileMenuOpen = signal(false);
 
   protected readonly navLinks: readonly NavLink[] = [
-    { path: '/oferty', label: 'Oferty' },
-    { path: '/sprzedaj', label: 'Sprzedaj nieruchomość' },
-    { path: '/kontakt', label: 'Kontakt' },
+    { path: '/offers', label: 'Oferty' },
+    { path: '/sell', label: 'Sprzedaj nieruchomość' },
+    { path: '/contact', label: 'Kontakt' },
   ];
 
   protected toggleMobileMenu(): void {

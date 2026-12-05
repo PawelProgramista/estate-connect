@@ -12,9 +12,9 @@ describe('NavigationBar', () => {
       imports: [NavigationBar],
       providers: [
         provideRouter([
-          { path: 'oferty', component: DummyPage },
-          { path: 'sprzedaj', component: DummyPage },
-          { path: 'kontakt', component: DummyPage },
+          { path: 'offers', component: DummyPage },
+          { path: 'sell', component: DummyPage },
+          { path: 'contact', component: DummyPage },
         ]),
       ],
     }).compileComponents();
@@ -38,9 +38,9 @@ describe('NavigationBar', () => {
     }));
 
     expect(desktopLinks).toEqual([
-      { text: 'Oferty', href: '/oferty' },
-      { text: 'Sprzedaj nieruchomość', href: '/sprzedaj' },
-      { text: 'Kontakt', href: '/kontakt' },
+      { text: 'Oferty', href: '/offers' },
+      { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'Kontakt', href: '/contact' },
     ]);
     expect(navElement.querySelector('a[href="/admin"]')).toBeNull();
   });
@@ -70,9 +70,9 @@ describe('NavigationBar', () => {
       href: el.getAttribute('href'),
     }));
     expect(mobileLinks).toEqual([
-      { text: 'Oferty', href: '/oferty' },
-      { text: 'Sprzedaj nieruchomość', href: '/sprzedaj' },
-      { text: 'Kontakt', href: '/kontakt' },
+      { text: 'Oferty', href: '/offers' },
+      { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'Kontakt', href: '/contact' },
     ]);
 
     const firstMobileLink = navElement.querySelector(
