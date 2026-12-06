@@ -1,0 +1,62 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <section class="footer-brand" aria-label="Informacje o firmie">
+        <a class="footer-logo" routerLink="/offers">
+          <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">home_work</mat-icon>
+          <span>EstateConnect</span>
+        </a>
+
+        <p class="footer-description">
+          Znajdź swoje miejsce lub sprzedaj nieruchomość szybko i bezpiecznie.
+        </p>
+
+        <div class="footer-socials">
+          <a class="footer-link" href="" (click)="$event.preventDefault()">Instagram</a>
+          <a class="footer-link" href="" (click)="$event.preventDefault()">Facebook</a>
+          <a class="footer-link" href="" (click)="$event.preventDefault()">LinkedIn</a>
+        </div>
+      </section>
+
+      <nav class="footer-column" aria-label="Odkrywaj">
+        <h3 class="footer-heading">Odkrywaj</h3>
+        <ul class="footer-list">
+          <li><a class="footer-link" routerLink="/offers">Oferty</a></li>
+          <li><a class="footer-link" routerLink="/sell">Sprzedaj nieruchomość</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Informacje">
+        <h3 class="footer-heading">Informacje</h3>
+        <ul class="footer-list">
+          <li><a class="footer-link" routerLink="/contact">Kontakt</a></li>
+          <li>
+            <a class="footer-link" href="" (click)="$event.preventDefault()">
+              Polityka prywatności
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href="" (click)="$event.preventDefault()">Polityka cookies</a>
+          </li>
+        </ul>
+      </nav>
+
+      <section class="footer-column" aria-label="Kontakt">
+        <h3 class="footer-heading">Kontakt</h3>
+        <ul class="footer-list footer-contact">
+          <li>+48 12 345 67 89</li>
+          <li>info@estateconnect.pl</li>
+          <li>aleja Grunwaldzka 238A,<br />80-266 Gdańsk</li>
+          <li>Pon.–Pt. 9:00–18:00</li>
+        </ul>
+      </section>
+    </div>
+
+    <mat-divider class="footer-divider" />
+
+    <div class="footer-bottom">
+      <span>© 2026 Estate Connect. Wszelkie prawa zastrzeżone.</span>
+      <span>Licencjonowane pośrednictwo w obrocie nieruchomościami</span>
+    </div>
+  </div>
+</footer>
