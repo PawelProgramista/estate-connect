@@ -76,10 +76,10 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Liczba pokoi</mat-label>
-          <input matInput type="number" step="1" formControlName="rooms" placeholder="3" />
-          @if (contactForm.controls.rooms.hasError('required')) {
+          <input matInput type="number" step="1" formControlName="numberOfRooms" placeholder="3" />
+          @if (contactForm.controls.numberOfRooms.hasError('required')) {
             <mat-error>Liczba pokoi jest wymagana.</mat-error>
-          } @else if (contactForm.controls.rooms.hasError('invalidRooms')) {
+          } @else if (contactForm.controls.numberOfRooms.hasError('invalidRooms')) {
             <mat-error>Podaj liczbę całkowitą większą od zera.</mat-error>
           }
         </mat-form-field>
@@ -89,7 +89,7 @@
         <label class="group-label" id="preferred-contact-label">Preferowana forma kontaktu *</label>
         <mat-radio-group
           class="radio-group"
-          formControlName="preferredContact"
+          formControlName="preferredContactMethod"
           aria-labelledby="preferred-contact-label"
         >
           @for (option of contactOptions; track option.value) {
@@ -97,8 +97,8 @@
           }
         </mat-radio-group>
         @if (
-          contactForm.controls.preferredContact.invalid &&
-          (contactForm.controls.preferredContact.touched || formDirective.submitted)
+          contactForm.controls.preferredContactMethod.invalid &&
+          (contactForm.controls.preferredContactMethod.touched || formDirective.submitted)
         ) {
           <mat-error class="block-error">Wybierz preferowaną formę kontaktu.</mat-error>
         }
@@ -119,12 +119,12 @@
       </mat-form-field>
 
       <div class="control-block">
-        <mat-checkbox formControlName="consent">
+        <mat-checkbox formControlName="contactConsent">
           Wyrażam zgodę na kontakt ze strony agencji w sprawie sprzedaży nieruchomości. *
         </mat-checkbox>
         @if (
-          contactForm.controls.consent.invalid &&
-          (contactForm.controls.consent.touched || formDirective.submitted)
+          contactForm.controls.contactConsent.invalid &&
+          (contactForm.controls.contactConsent.touched || formDirective.submitted)
         ) {
           <mat-error class="block-error">Zgoda na kontakt jest wymagana, aby wysłać formularz.</mat-error>
         }

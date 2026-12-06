@@ -16,7 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
-export type PreferredContact = 'phone' | 'email' | 'meeting';
+export type PreferredContactMethod = 'PHONE' | 'EMAIL' | 'MEETING';
 
 function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
   const value = control.value;
@@ -28,12 +28,12 @@ function requiredTrimmed(control: AbstractControl): ValidationErrors | null {
 
 function phoneValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
-    const raw = (control.value ?? '').toString().trim();
-    if (!raw) {
+    const rawValue = (control.value ?? '').toString().trim();
+    if (!rawValue) {
       return null;
     }
-    const normalized = raw.replace(/[\s()-]/g, '');
-    return /^\+?\d{9,15}$/.test(normalized) ? null : { invalidPhone: true };
+    const normalizedPhone = rawValue.replace(/[\s()-]/g, '');
+    return /^\+?\d{9,15}$/.test(normalizedPhone) ? null : { invalidPhone: true };
   };
 }
 
@@ -43,8 +43,8 @@ function greaterThanZeroValidator(): ValidatorFn {
     if (value === null || value === '' || value === undefined) {
       return null;
     }
-    const num = Number(value);
-    return !Number.isNaN(num) && num > 0 ? null : { notPositive: true };
+    const numericValue = Number(value);
+    return !Number.isNaN(numericValue) && numericValue > 0 ? null : { notPositive: true };
   };
 }
 
@@ -54,8 +54,8 @@ function positiveIntegerValidator(): ValidatorFn {
     if (value === null || value === '' || value === undefined) {
       return null;
     }
-    const num = Number(value);
-    return Number.isInteger(num) && num > 0 ? null : { invalidRooms: true };
+    const numericValue = Number(value);
+    return Number.isInteger(numericValue) && numericValue > 0 ? null : { invalidRooms: true };
   };
 }
 
@@ -76,34 +76,33 @@ function positiveIntegerValidator(): ValidatorFn {
   styleUrl: './seller-contact-form.scss',
 })
 export class SellerContactForm {
-  private readonly fb = inject(FormBuilder);
+  private readonly formBuilder = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
 
-  readonly contactOptions: { value: PreferredContact; label: string }[] = [
-    { value: 'phone', label: 'Telefon' },
-    { value: 'email', label: 'E-mail' },
-    { value: 'meeting', label: 'Spotkanie' },
+  readonly contactOptions: { value: PreferredContactMethod; label: string }[] = [
+    { value: 'PHONE', label: 'Telefon' },
+    { value: 'EMAIL', label: 'E-mail' },
+    { value: 'MEETING', label: 'Spotkanie' },
   ];
 
-  readonly contactForm = this.fb.group({
-    fullName: ['', [Validators.required, requiredTrimmed, Validators.minLength(2)]],
-    phone: ['', [Validators.required, requiredTrimmed, phoneValidator()]],
+  readonly contactForm = this.formBuilder.group({
+    fullName: ['', [requiredTrimmed, Validators.minLength(2)]],
+    phone: ['', [requiredTrimmed, phoneValidator()]],
     email: [
       '',
       [
-        Validators.required,
         requiredTrimmed,
         Validators.email,
         Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/),
       ],
     ],
-    city: ['', [Validators.required, requiredTrimmed]],
-    propertyAddress: ['', [Validators.required, requiredTrimmed]],
+    city: ['', [requiredTrimmed]],
+    propertyAddress: ['', [requiredTrimmed]],
     area: [null as number | null, [Validators.required, greaterThanZeroValidator()]],
-    rooms: [null as number | null, [Validators.required, positiveIntegerValidator()]],
-    preferredContact: [null as PreferredContact | null, [Validators.required]],
+    numberOfRooms: [null as number | null, [Validators.required, positiveIntegerValidator()]],
+    preferredContactMethod: [null as PreferredContactMethod | null, [Validators.required]],
     message: ['', [Validators.maxLength(1000)]],
-    consent: [false, [Validators.requiredTrue]],
+    contactConsent: [false, [Validators.requiredTrue]],
   });
 
   onSubmit(formDirective: FormGroupDirective): void {
@@ -111,10 +110,6 @@ export class SellerContactForm {
       this.contactForm.markAllAsTouched();
       return;
     }
-
-    // TODO: Podłączyć wysyłkę do backendu w osobnym zadaniu
-    const payload = this.contactForm.getRawValue();
-    console.log('Zgłoszenie sprzedającego:', payload);
 
     this.snackBar.open(
       'Dziękujemy! Twoje zgłoszenie zostało wysłane. Skontaktujemy się wkrótce.',
@@ -133,10 +128,10 @@ export class SellerContactForm {
       city: '',
       propertyAddress: '',
       area: null,
-      rooms: null,
-      preferredContact: null,
+      numberOfRooms: null,
+      preferredContactMethod: null,
       message: '',
-      consent: false,
+      contactConsent: false,
     });
   }
 }
