@@ -1,0 +1,140 @@
+<mat-card class="seller-form-card" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Zgłoś nieruchomość do sprzedaży</mat-card-title>
+    <mat-card-subtitle>
+      Wypełnij formularz, a nasz doradca skontaktuje się z Tobą lub umówi spotkanie.
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form
+      class="seller-form"
+      [formGroup]="contactForm"
+      #formDirective="ngForm"
+      (ngSubmit)="onSubmit(formDirective)"
+      novalidate
+    >
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Imię i nazwisko</mat-label>
+          <input matInput formControlName="fullName" placeholder="Jan Kowalski" />
+          @if (contactForm.controls.fullName.hasError('required')) {
+            <mat-error>Imię i nazwisko jest wymagane.</mat-error>
+          } @else if (contactForm.controls.fullName.hasError('minlength')) {
+            <mat-error>Wpisz co najmniej 2 znaki.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefon</mat-label>
+          <input matInput type="tel" formControlName="phone" placeholder="+48 600 123 456" />
+          @if (contactForm.controls.phone.hasError('required')) {
+            <mat-error>Numer telefonu jest wymagany.</mat-error>
+          } @else if (contactForm.controls.phone.hasError('invalidPhone')) {
+            <mat-error>Podaj poprawny numer telefonu (9–15 cyfr).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="jan@domena.pl" />
+          @if (contactForm.controls.email.hasError('required')) {
+            <mat-error>Adres e-mail jest wymagany.</mat-error>
+          } @else if (
+            contactForm.controls.email.hasError('email') ||
+            contactForm.controls.email.hasError('pattern')
+          ) {
+            <mat-error>Podaj poprawny adres e-mail.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Miasto</mat-label>
+          <input matInput formControlName="city" placeholder="Gdańsk" />
+          @if (contactForm.controls.city.hasError('required')) {
+            <mat-error>Miasto jest wymagane.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Adres nieruchomości</mat-label>
+          <input matInput formControlName="propertyAddress" placeholder="ul. Grunwaldzka 10/4" />
+          @if (contactForm.controls.propertyAddress.hasError('required')) {
+            <mat-error>Adres nieruchomości jest wymagany.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Powierzchnia (m²)</mat-label>
+          <input matInput type="number" step="0.1" formControlName="area" placeholder="65" />
+          @if (contactForm.controls.area.hasError('required')) {
+            <mat-error>Powierzchnia jest wymagana.</mat-error>
+          } @else if (contactForm.controls.area.hasError('notPositive')) {
+            <mat-error>Powierzchnia musi być większa od zera.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Liczba pokoi</mat-label>
+          <input matInput type="number" step="1" formControlName="numberOfRooms" placeholder="3" />
+          @if (contactForm.controls.numberOfRooms.hasError('required')) {
+            <mat-error>Liczba pokoi jest wymagana.</mat-error>
+          } @else if (contactForm.controls.numberOfRooms.hasError('invalidRooms')) {
+            <mat-error>Podaj liczbę całkowitą większą od zera.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="control-block">
+        <label class="group-label" id="preferred-contact-label">Preferowana forma kontaktu *</label>
+        <mat-radio-group
+          class="radio-group"
+          formControlName="preferredContactMethod"
+          aria-labelledby="preferred-contact-label"
+        >
+          @for (option of contactOptions; track option.value) {
+            <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+          }
+        </mat-radio-group>
+        @if (
+          contactForm.controls.preferredContactMethod.invalid &&
+          (contactForm.controls.preferredContactMethod.touched || formDirective.submitted)
+        ) {
+          <mat-error class="block-error">Wybierz preferowaną formę kontaktu.</mat-error>
+        }
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Wiadomość (opcjonalnie)</mat-label>
+        <textarea
+          matInput
+          rows="4"
+          formControlName="message"
+          placeholder="Dodatkowe informacje o nieruchomości lub preferowane godziny kontaktu..."
+        ></textarea>
+        <mat-hint align="end">{{ contactForm.controls.message.value?.length ?? 0 }} / 1000</mat-hint>
+        @if (contactForm.controls.message.hasError('maxlength')) {
+          <mat-error>Wiadomość może mieć maksymalnie 1000 znaków.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="control-block">
+        <mat-checkbox formControlName="contactConsent">
+          Wyrażam zgodę na kontakt ze strony agencji w sprawie sprzedaży nieruchomości. *
+        </mat-checkbox>
+        @if (
+          contactForm.controls.contactConsent.invalid &&
+          (contactForm.controls.contactConsent.touched || formDirective.submitted)
+        ) {
+          <mat-error class="block-error">Zgoda na kontakt jest wymagana, aby wysłać formularz.</mat-error>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button mat-flat-button color="primary" type="submit">
+          Wyślij zgłoszenie
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
