@@ -12,8 +12,8 @@ public class OfferService {
     private final OfferRepository offerRepository;
     private final OfferMapper offerMapper;
 
-    public List<OfferDto> findAll() {
-        return offerRepository.findAll().stream()
+    public List<OfferDto> findActiveOffers() {
+        return offerRepository.findByStatus(OfferStatus.ACTIVE).stream()
                 .map(offerMapper::toDto)
                 .toList();
     }

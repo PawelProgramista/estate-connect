@@ -2,7 +2,6 @@ package pl.estateconnect.offer;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,13 +19,11 @@ public class Offer {
     private Long id;
 
     @NotBlank
-    @NotNull
     @Column(nullable = false, length = 100)
     @Setter
-    private String name;
+    private String title;
 
     @NotBlank
-    @NotNull
     @Column(nullable = false, length = 100)
     @Setter
     private String city;
@@ -42,7 +39,7 @@ public class Offer {
 
     @Column(nullable = false, precision = 10, scale = 2)
     @Setter
-    private BigDecimal surface;
+    private BigDecimal area;
 
     @Column(nullable = false, precision = 12, scale = 2)
     @Setter
@@ -50,9 +47,9 @@ public class Offer {
 
     @Column(nullable = false)
     @Setter
-    private Integer roomsCount;
+    private Integer numberOfRooms;
 
-    @Column
+    @Column(columnDefinition = "TEXT")
     @Setter
     private String description;
 
@@ -67,14 +64,14 @@ public class Offer {
     protected Offer() {}
 
     @Builder
-    public Offer(String name, String city, String district, String street, BigDecimal surface, BigDecimal price, Integer roomsCount, String description) {
-        this.name = name;
+    public Offer(String title, String city, String district, String street, BigDecimal area, BigDecimal price, Integer numberOfRooms, String description) {
+        this.title = title;
         this.city = city;
         this.district = district;
         this.street = street;
-        this.surface = surface;
+        this.area = area;
         this.price = price;
-        this.roomsCount = roomsCount;
+        this.numberOfRooms = numberOfRooms;
         this.description = description;
     }
 

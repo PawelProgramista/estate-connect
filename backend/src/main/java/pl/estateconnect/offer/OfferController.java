@@ -17,12 +17,12 @@ public class OfferController {
     private final OfferService offerService;
 
     @GetMapping
-    public List<OfferDto> getAll() {
-        return offerService.findAll();
+    public List<OfferDto> getAllActive() {
+        return offerService.findActiveOffers();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OfferDto> getById(@PathVariable Long id){
+    public ResponseEntity<OfferDto> getById(@PathVariable Long id) {
         return offerService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
