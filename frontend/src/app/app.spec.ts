@@ -1,10 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { routes } from './app.routes'
+import { RouterTestingHarness } from '@angular/router/testing';
+import { OffersPage } from './features/offers/offers';
+import { provideRouter } from '@angular/router';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)]
     })
       .compileComponents();
   });
@@ -15,10 +20,9 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, estate-connect');
+  it('should open the offers page as the start page', async () => {
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/', OffersPage);
+    expect(page).toBeTruthy();
   });
 });
