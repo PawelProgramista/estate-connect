@@ -1,1 +1,26 @@
-<p>offers works!</p>
+<section class="offers-page">
+  <h1 class="offers-heading">Oferty nieruchomości</h1>
+
+  @if (isLoading()) {
+    <div class="offers-state" role="status" aria-live="polite">
+      <mat-spinner diameter="48" />
+      <p>Ładowanie ofert...</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="offers-state offers-error" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error_outline</mat-icon>
+      <p>Nie udało się pobrać ofert. Spróbuj ponownie później.</p>
+    </div>
+  } @else if (offers().length === 0) {
+    <div class="offers-state">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search_off</mat-icon>
+      <p>Brak dostępnych ofert.</p>
+    </div>
+  } @else {
+    <div class="offers-grid">
+      @for (offer of offers(); track offer.id) {
+        <app-offer-card [offer]="offer" />
+      }
+    </div>
+  }
+</section>
