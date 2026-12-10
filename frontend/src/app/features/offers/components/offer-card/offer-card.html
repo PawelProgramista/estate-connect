@@ -1,0 +1,25 @@
+<mat-card class="offer-card" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>{{ offer().title }}</mat-card-title>
+    <mat-card-subtitle class="offer-location">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">location_on</mat-icon>
+      <span>{{ offer().city }}, {{ offer().district }}</span>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content class="offer-content">
+    <p class="offer-price">{{ offer().price | number: '1.0-0' }} zł</p>
+
+    <div class="offer-details">
+      <span class="offer-detail">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">square_foot</mat-icon>
+        <span>{{ offer().area }} m²</span>
+      </span>
+
+      <span class="offer-detail">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">meeting_room</mat-icon>
+        <span>{{ offer().numberOfRooms }} pok.</span>
+      </span>
+    </div>
+  </mat-card-content>
+</mat-card>
