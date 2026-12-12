@@ -1,5 +1,6 @@
 package pl.estateconnect.offer;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,8 +18,8 @@ public class OfferController {
     private final OfferService offerService;
 
     @GetMapping
-    public List<OfferDto> getAllActive() {
-        return offerService.findActiveOffers();
+    public List<OfferDto> getAllActive(@Valid OfferFilterRequest filter) {
+        return offerService.findActiveOffers(filter);
     }
 
     @GetMapping("/{id}")
