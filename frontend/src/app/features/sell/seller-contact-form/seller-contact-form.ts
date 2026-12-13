@@ -153,14 +153,9 @@ export class SellerContactForm {
       .createSubmission(requestBody)
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
-        next: (response) => {
-          if (response.status === 201) {
-            this.showSuccessMessage();
-            this.resetForm(formDirective);
-            return;
-          }
-
-          this.showErrorMessage();
+        next: () => {
+          this.showSuccessMessage();
+          this.resetForm(formDirective);
         },
         error: (error: unknown) => {
           if (error instanceof HttpErrorResponse && error.status === 400) {

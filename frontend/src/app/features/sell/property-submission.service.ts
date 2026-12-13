@@ -1,4 +1,4 @@
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -33,11 +33,7 @@ export class PropertySubmissionService {
   private readonly httpClient = inject(HttpClient);
   private readonly endpointUrl = '/api/property-submissions';
 
-  createSubmission(
-    requestBody: PropertySubmissionRequest,
-  ): Observable<HttpResponse<unknown>> {
-    return this.httpClient.post<unknown>(this.endpointUrl, requestBody, {
-      observe: 'response',
-    });
+  createSubmission(requestBody: PropertySubmissionRequest): Observable<unknown> {
+    return this.httpClient.post<unknown>(this.endpointUrl, requestBody);
   }
 }
