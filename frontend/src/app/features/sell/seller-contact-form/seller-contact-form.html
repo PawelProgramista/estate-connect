@@ -22,6 +22,8 @@
             <mat-error>Imię i nazwisko jest wymagane.</mat-error>
           } @else if (contactForm.controls.fullName.hasError('minlength')) {
             <mat-error>Wpisz co najmniej 2 znaki.</mat-error>
+          } @else if (contactForm.controls.fullName.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.fullName.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -32,6 +34,8 @@
             <mat-error>Numer telefonu jest wymagany.</mat-error>
           } @else if (contactForm.controls.phone.hasError('invalidPhone')) {
             <mat-error>Podaj poprawny numer telefonu (9–15 cyfr).</mat-error>
+          } @else if (contactForm.controls.phone.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.phone.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -45,6 +49,8 @@
             contactForm.controls.email.hasError('pattern')
           ) {
             <mat-error>Podaj poprawny adres e-mail.</mat-error>
+          } @else if (contactForm.controls.email.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.email.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -53,6 +59,8 @@
           <input matInput formControlName="city" placeholder="Gdańsk" />
           @if (contactForm.controls.city.hasError('required')) {
             <mat-error>Miasto jest wymagane.</mat-error>
+          } @else if (contactForm.controls.city.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.city.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -61,6 +69,8 @@
           <input matInput formControlName="propertyAddress" placeholder="ul. Grunwaldzka 10/4" />
           @if (contactForm.controls.propertyAddress.hasError('required')) {
             <mat-error>Adres nieruchomości jest wymagany.</mat-error>
+          } @else if (contactForm.controls.propertyAddress.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.propertyAddress.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -71,6 +81,8 @@
             <mat-error>Powierzchnia jest wymagana.</mat-error>
           } @else if (contactForm.controls.area.hasError('notPositive')) {
             <mat-error>Powierzchnia musi być większa od zera.</mat-error>
+          } @else if (contactForm.controls.area.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.area.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
 
@@ -81,6 +93,8 @@
             <mat-error>Liczba pokoi jest wymagana.</mat-error>
           } @else if (contactForm.controls.numberOfRooms.hasError('invalidRooms')) {
             <mat-error>Podaj liczbę całkowitą większą od zera.</mat-error>
+          } @else if (contactForm.controls.numberOfRooms.hasError('serverError')) {
+            <mat-error>{{ contactForm.controls.numberOfRooms.getError('serverError') }}</mat-error>
           }
         </mat-form-field>
       </div>
@@ -100,7 +114,13 @@
           contactForm.controls.preferredContactMethod.invalid &&
           (contactForm.controls.preferredContactMethod.touched || formDirective.submitted)
         ) {
-          <mat-error class="block-error">Wybierz preferowaną formę kontaktu.</mat-error>
+          @if (contactForm.controls.preferredContactMethod.hasError('serverError')) {
+            <mat-error class="block-error">
+              {{ contactForm.controls.preferredContactMethod.getError('serverError') }}
+            </mat-error>
+          } @else {
+            <mat-error class="block-error">Wybierz preferowaną formę kontaktu.</mat-error>
+          }
         }
       </div>
 
@@ -115,6 +135,8 @@
         <mat-hint align="end">{{ contactForm.controls.message.value?.length ?? 0 }} / 1000</mat-hint>
         @if (contactForm.controls.message.hasError('maxlength')) {
           <mat-error>Wiadomość może mieć maksymalnie 1000 znaków.</mat-error>
+        } @else if (contactForm.controls.message.hasError('serverError')) {
+          <mat-error>{{ contactForm.controls.message.getError('serverError') }}</mat-error>
         }
       </mat-form-field>
 
@@ -126,13 +148,19 @@
           contactForm.controls.contactConsent.invalid &&
           (contactForm.controls.contactConsent.touched || formDirective.submitted)
         ) {
-          <mat-error class="block-error">Zgoda na kontakt jest wymagana, aby wysłać formularz.</mat-error>
+          @if (contactForm.controls.contactConsent.hasError('serverError')) {
+            <mat-error class="block-error">
+              {{ contactForm.controls.contactConsent.getError('serverError') }}
+            </mat-error>
+          } @else {
+            <mat-error class="block-error">Zgoda na kontakt jest wymagana, aby wysłać formularz.</mat-error>
+          }
         }
       </div>
 
       <div class="form-actions">
-        <button mat-flat-button color="primary" type="submit">
-          Wyślij zgłoszenie
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Wysyłanie...' : 'Wyślij zgłoszenie' }}
         </button>
       </div>
     </form>
