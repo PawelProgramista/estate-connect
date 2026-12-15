@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { BrandLogo } from '../../shared/components/brand-logo/brand-logo';
 
 interface NavLink {
   readonly path: string;
@@ -19,6 +20,7 @@ interface NavLink {
     MatListModule,
     RouterLink,
     RouterLinkActive,
+    BrandLogo,
   ],
   templateUrl: './navigation-bar.html',
   styleUrl: './navigation-bar.scss',

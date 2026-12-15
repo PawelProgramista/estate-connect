@@ -1,19 +1,14 @@
 <header class="navbar-wrapper">
   <mat-toolbar class="navbar">
     <a class="navbar-brand" routerLink="/offers" (click)="closeMobileMenu()">
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">home_work</mat-icon>
-      <span>EstateConnect</span>
+      <app-brand-logo />
     </a>
 
     <span class="navbar-spacer"></span>
 
     <nav class="navbar-links" aria-label="Główna nawigacja">
       @for (link of navLinks; track link.path) {
-        <a
-          mat-button
-          [routerLink]="link.path"
-          routerLinkActive="active-link"
-        >
+        <a mat-button [routerLink]="link.path" routerLinkActive="active-link">
           {{ link.label }}
         </a>
       }
