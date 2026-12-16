@@ -17,7 +17,9 @@ public class OfferMapper {
                 offer.getNumberOfRooms(),
                 offer.getDescription(),
                 offer.getStatus(),
-                offer.getCreatedAt()
+                offer.getCreatedAt(),
+                offer.getImageUrl(),
+                offer.getPropertyType()
         );
     }
 }

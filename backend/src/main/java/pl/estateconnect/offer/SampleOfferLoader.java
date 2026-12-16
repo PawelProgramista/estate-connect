@@ -29,73 +29,85 @@ public class SampleOfferLoader implements CommandLineRunner {
                         "Przestronne mieszkanie z balkonem we Wrzeszczu",
                         "Gdańsk", "Wrzeszcz", "ul. Grunwaldzka 120",
                         "64.50", "789000.00", 3,
-                        "Jasne mieszkanie na trzecim piętrze, blisko SKM i Galerii Bałtyckiej. Balkon od strony podwórza."
+                        "Jasne mieszkanie na trzecim piętrze, blisko SKM i Galerii Bałtyckiej. Balkon od strony podwórza.",
+                        PropertyType.APARTMENT, "/images/offers/1.jpg"
                 ),
                 activeOffer(
                         "Kawalerka przy Długim Targu",
                         "Gdańsk", "Śródmieście", "ul. Ogarna 45",
                         "28.00", "529000.00", 1,
-                        "Odnowiona kawalerka w kamienicy na Starym Mieście. Dobra pod wynajem krótkoterminowy."
+                        "Odnowiona kawalerka w kamienicy na Starym Mieście. Dobra pod wynajem krótkoterminowy.",
+                        PropertyType.STUDIO, "/images/offers/2.jpg"
                 ),
                 activeOffer(
                         "Dom z ogrodem w Oliwie",
                         "Gdańsk", "Oliwa", "ul. Polanki 18",
                         "148.00", "1890000.00", 5,
-                        "Dom wolnostojący z ogrodem i garażem, kilka minut spacerem od parku Oliwskiego."
+                        "Dom wolnostojący z ogrodem i garażem, kilka minut spacerem od parku Oliwskiego.",
+                        PropertyType.HOUSE, "/images/offers/3.jpg"
                 ),
                 activeOffer(
                         "Mieszkanie z widokiem na morze na Przymorzu",
                         "Gdańsk", "Przymorze", "ul. Obrońców Wybrzeża 7",
                         "47.20", "615000.00", 2,
-                        "Mieszkanie na dziewiątym piętrze z widokiem na zatokę. Do plaży 10 minut pieszo."
+                        "Mieszkanie na dziewiątym piętrze z widokiem na zatokę. Do plaży 10 minut pieszo.",
+                        PropertyType.APARTMENT, "/images/offers/4.jpg"
                 ),
                 activeOffer(
                         "Nowe mieszkanie na Jasieniu",
                         "Gdańsk", "Jasień", "ul. Kartuska 300",
                         "56.80", "559000.00", 3,
-                        "Mieszkanie w stanie deweloperskim, oddane w 2025 roku. Miejsce postojowe w hali garażowej."
+                        "Mieszkanie w stanie deweloperskim, oddane w 2025 roku. Miejsce postojowe w hali garażowej.",
+                        PropertyType.APARTMENT, "/images/offers/5.jpg"
                 ),
                 activeOffer(
                         "Apartament w Orłowie",
                         "Gdynia", "Orłowo", "ul. Orłowska 12",
                         "82.00", "1450000.00", 3,
-                        "Wykończony apartament w kameralnym budynku, blisko klifu i molo w Orłowie."
+                        "Wykończony apartament w kameralnym budynku, blisko klifu i molo w Orłowie.",
+                        PropertyType.APARTMENT, null
                 ),
                 activeOffer(
                         "Mieszkanie w centrum Gdyni",
                         "Gdynia", "Śródmieście", "ul. Świętojańska 66",
                         "51.30", "679000.00", 2,
-                        "Mieszkanie w zabytkowej kamienicy przy głównej ulicy, wysokie sufity i drewniane podłogi."
+                        "Mieszkanie w zabytkowej kamienicy przy głównej ulicy, wysokie sufity i drewniane podłogi.",
+                        PropertyType.APARTMENT, null
                 ),
                 activeOffer(
                         "Rodzinne mieszkanie w Redłowie",
                         "Gdynia", "Redłowo", "ul. Legionów 101",
                         "73.40", "799000.00", 4,
-                        "Cztery pokoje, osobna kuchnia i dwie łazienki. W pobliżu szkoły i przystanek SKM."
+                        "Cztery pokoje, osobna kuchnia i dwie łazienki. W pobliżu szkoły i przystanek SKM.",
+                        PropertyType.APARTMENT, null
                 ),
                 activeOffer(
                         "Mieszkanie przy Monciaku",
                         "Sopot", "Dolny Sopot", "ul. Bohaterów Monte Cassino 30",
                         "43.00", "990000.00", 2,
-                        "Mieszkanie w ścisłym centrum Sopotu, kilka minut od plaży i molo."
+                        "Mieszkanie w ścisłym centrum Sopotu, kilka minut od plaży i molo.",
+                        PropertyType.APARTMENT, null
                 ),
                 soldOffer(
                         "Kawalerka we Wrzeszczu",
                         "Gdańsk", "Wrzeszcz", "ul. Jaśkowa Dolina 15",
                         "31.50", "449000.00", 1,
-                        "Kawalerka po remoncie w spokojnej okolicy, blisko Parku Jaśkowa Dolina."
+                        "Kawalerka po remoncie w spokojnej okolicy, blisko Parku Jaśkowa Dolina.",
+                        PropertyType.APARTMENT, "/images/offers/6.jpg"
                 ),
                 soldOffer(
                         "Mieszkanie na Chyloni",
                         "Gdynia", "Chylonia", "ul. Morska 250",
                         "48.00", "455000.00", 2,
-                        "Dwa pokoje z balkonem, dobry dojazd do centrum Gdyni."
+                        "Dwa pokoje z balkonem, dobry dojazd do centrum Gdyni.",
+                        PropertyType.APARTMENT, "/images/offers/7.jpg"
                 ),
                 soldOffer(
                         "Dom w Kamiennym Potoku",
                         "Sopot", "Kamienny Potok", "ul. Kolberga 4",
                         "126.00", "2350000.00", 5,
-                        "Dom z dużym ogrodem przy granicy z lasem, dwa poziomy i taras."
+                        "Dom z dużym ogrodem przy granicy z lasem, dwa poziomy i taras.",
+                        PropertyType.HOUSE, null
                 )
         );
     }
@@ -108,7 +120,9 @@ public class SampleOfferLoader implements CommandLineRunner {
             String area,
             String price,
             int numberOfRooms,
-            String description
+            String description,
+            PropertyType propertyType,
+            String imageUrl
     ) {
         return Offer.builder()
                 .title(title)
@@ -119,6 +133,8 @@ public class SampleOfferLoader implements CommandLineRunner {
                 .price(new BigDecimal(price))
                 .numberOfRooms(numberOfRooms)
                 .description(description)
+                .propertyType(propertyType)
+                .imageUrl(imageUrl)
                 .build();
     }
 
@@ -130,9 +146,11 @@ public class SampleOfferLoader implements CommandLineRunner {
             String area,
             String price,
             int numberOfRooms,
-            String description
+            String description,
+            PropertyType propertyType,
+            String imageUrl
     ) {
-        Offer offer = activeOffer(title, city, district, street, area, price, numberOfRooms, description);
+        Offer offer = activeOffer(title, city, district, street, area, price, numberOfRooms, description, propertyType, imageUrl);
         offer.setStatus(OfferStatus.SOLD);
         return offer;
     }

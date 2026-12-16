@@ -28,6 +28,9 @@ public final class OfferSpecifications {
                         filter.city().trim().toLowerCase(Locale.ROOT)
                 ));
             }
+            if (filter.propertyType() != null) {
+                predicates.add(cb.equal(root.get("propertyType"), filter.propertyType()));
+            }
             if (filter.minPrice() != null) {
                 predicates.add(cb.greaterThanOrEqualTo(root.get("price"), filter.minPrice()));
             }
