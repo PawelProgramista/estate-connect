@@ -33,6 +33,7 @@ describe('Footer', () => {
       { text: 'LinkedIn', href: '' },
       { text: 'Oferty', href: '/offers' },
       { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'O nas', href: '/about' },
       { text: 'Kontakt', href: '/contact' },
       { text: 'Polityka prywatności', href: '' },
       { text: 'Polityka cookies', href: '' },
