@@ -59,11 +59,32 @@ class OfferSpecificationsTest {
         when(cb.equal(statusPath, OfferStatus.ACTIVE)).thenReturn(statusPredicate);
         when(cb.and(statusPredicate)).thenReturn(combinedPredicate);
 
-        OfferFilterRequest filter = new OfferFilterRequest("   ", null, null, null, null, null);
+        OfferFilterRequest filter = new OfferFilterRequest("   ", null, null, null, null, null, null);
         Predicate result = OfferSpecifications.withFilter(filter).toPredicate(root, query, cb);
 
         assertThat(result).isSameAs(combinedPredicate);
         verify(cb, never()).lower(any());
+    }
+
+    @Test
+    void shouldFilterByPropertyTypeWhenProvided() {
+        Path<OfferStatus> statusPath = mock();
+        Path<PropertyType> propertyTypePath = mock();
+        Predicate statusPredicate = mock();
+        Predicate propertyTypePredicate = mock();
+        Predicate combinedPredicate = mock();
+
+        when(root.<OfferStatus>get("status")).thenReturn(statusPath);
+        when(root.<PropertyType>get("propertyType")).thenReturn(propertyTypePath);
+        when(cb.equal(statusPath, OfferStatus.ACTIVE)).thenReturn(statusPredicate);
+        when(cb.equal(propertyTypePath, PropertyType.HOUSE)).thenReturn(propertyTypePredicate);
+        when(cb.and(new Predicate[]{statusPredicate, propertyTypePredicate})).thenReturn(combinedPredicate);
+
+        OfferFilterRequest filter = new OfferFilterRequest(null, PropertyType.HOUSE, null, null, null, null, null);
+        Predicate result = OfferSpecifications.withFilter(filter).toPredicate(root, query, cb);
+
+        assertThat(result).isSameAs(combinedPredicate);
+        verify(cb).equal(propertyTypePath, PropertyType.HOUSE);
     }
 
     @Test
@@ -117,6 +138,7 @@ class OfferSpecificationsTest {
 
         OfferFilterRequest filter = new OfferFilterRequest(
                 "  GdaŃSK  ",
+                null,
                 minPrice,
                 maxPrice,
                 minArea,

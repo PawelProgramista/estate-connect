@@ -65,21 +65,21 @@ public class SampleOfferLoader implements CommandLineRunner {
                         "Gdynia", "Orłowo", "ul. Orłowska 12",
                         "82.00", "1450000.00", 3,
                         "Wykończony apartament w kameralnym budynku, blisko klifu i molo w Orłowie.",
-                        PropertyType.APARTMENT, null
+                        PropertyType.APARTMENT, "/images/offers/6.jpg"
                 ),
                 activeOffer(
                         "Mieszkanie w centrum Gdyni",
                         "Gdynia", "Śródmieście", "ul. Świętojańska 66",
                         "51.30", "679000.00", 2,
                         "Mieszkanie w zabytkowej kamienicy przy głównej ulicy, wysokie sufity i drewniane podłogi.",
-                        PropertyType.APARTMENT, null
+                        PropertyType.APARTMENT, "/images/offers/7.jpg"
                 ),
                 activeOffer(
                         "Rodzinne mieszkanie w Redłowie",
                         "Gdynia", "Redłowo", "ul. Legionów 101",
                         "73.40", "799000.00", 4,
                         "Cztery pokoje, osobna kuchnia i dwie łazienki. W pobliżu szkoły i przystanek SKM.",
-                        PropertyType.APARTMENT, null
+                        PropertyType.APARTMENT, "/images/offers/8.jpg"
                 ),
                 activeOffer(
                         "Mieszkanie przy Monciaku",
@@ -93,14 +93,14 @@ public class SampleOfferLoader implements CommandLineRunner {
                         "Gdańsk", "Wrzeszcz", "ul. Jaśkowa Dolina 15",
                         "31.50", "449000.00", 1,
                         "Kawalerka po remoncie w spokojnej okolicy, blisko Parku Jaśkowa Dolina.",
-                        PropertyType.APARTMENT, "/images/offers/6.jpg"
+                        PropertyType.STUDIO, null
                 ),
                 soldOffer(
                         "Mieszkanie na Chyloni",
                         "Gdynia", "Chylonia", "ul. Morska 250",
                         "48.00", "455000.00", 2,
                         "Dwa pokoje z balkonem, dobry dojazd do centrum Gdyni.",
-                        PropertyType.APARTMENT, "/images/offers/7.jpg"
+                        PropertyType.APARTMENT, null
                 ),
                 soldOffer(
                         "Dom w Kamiennym Potoku",

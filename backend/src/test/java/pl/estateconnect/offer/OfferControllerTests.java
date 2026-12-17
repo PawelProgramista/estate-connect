@@ -29,7 +29,7 @@ class OfferControllerTests {
 
     @Test
     void shouldReturnActiveOffersWithoutFilterParameters() throws Exception {
-        OfferFilterRequest expectedFilter = new OfferFilterRequest(null, null, null, null, null, null);
+        OfferFilterRequest expectedFilter = new OfferFilterRequest(null, null, null, null, null, null, null);
         OfferDto offer = sampleOfferDto();
         when(offerService.findActiveOffers(expectedFilter)).thenReturn(List.of(offer));
 
@@ -45,6 +45,7 @@ class OfferControllerTests {
     void shouldBindFilterParametersAndReturnMatchingOffers() throws Exception {
         OfferFilterRequest expectedFilter = new OfferFilterRequest(
                 "Gdańsk",
+                PropertyType.APARTMENT,
                 new BigDecimal("300000"),
                 new BigDecimal("700000"),
                 new BigDecimal("40.5"),
@@ -55,6 +56,7 @@ class OfferControllerTests {
 
         mockMvc.perform(get("/api/offers")
                         .param("city", "Gdańsk")
+                        .param("propertyType", "APARTMENT")
                         .param("minPrice", "300000")
                         .param("maxPrice", "700000")
                         .param("minArea", "40.5")
@@ -69,6 +71,7 @@ class OfferControllerTests {
     @Test
     void shouldAcceptZeroValuesForFilterParameters() throws Exception {
         OfferFilterRequest expectedFilter = new OfferFilterRequest(
+                null,
                 null,
                 BigDecimal.ZERO,
                 BigDecimal.ZERO,
@@ -117,7 +120,9 @@ class OfferControllerTests {
                 3,
                 "Opis oferty",
                 OfferStatus.ACTIVE,
-                Instant.parse("2026-01-01T10:00:00Z")
+                Instant.parse("2026-01-01T10:00:00Z"),
+                "/images/offers/1.jpg",
+                PropertyType.APARTMENT
         );
     }
 }

@@ -14,6 +14,8 @@ describe('OfferCard', () => {
     numberOfRooms: 3,
     description: 'Jasne mieszkanie blisko komunikacji.',
     status: 'ACTIVE',
+    propertyType: 'APARTMENT',
+    imageUrl: '/images/offers/1.jpg',
     createdAt: '2026-12-01T10:00:00Z',
   };
 
@@ -40,9 +42,7 @@ describe('OfferCard', () => {
     expect(cardEl.querySelector('mat-card-title')?.textContent?.trim()).toBe(
       'Nowoczesne mieszkanie z balkonem',
     );
-    expect(cardEl.querySelector('mat-card-subtitle')?.textContent).toContain(
-      'Gdańsk, Wrzeszcz',
-    );
+    expect(cardEl.querySelector('mat-card-subtitle')?.textContent).toContain('Gdańsk, Wrzeszcz');
     expect(cardEl.querySelector('.offer-price')?.textContent).toContain('685,000 zł');
     expect(cardEl.textContent).toContain('54.5 m²');
     expect(cardEl.textContent).toContain('3 pok.');
