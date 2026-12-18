@@ -13,7 +13,7 @@
     <div class="offer-details">
       <span class="offer-detail">
         <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">square_foot</mat-icon>
-        <span>{{ offer().area }} m²</span>
+        <span>{{ offer().area | number: '1.0-2' }} m²</span>
       </span>
 
       <span class="offer-detail">
