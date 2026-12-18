@@ -1,6 +1,6 @@
 <header class="navbar-wrapper">
   <mat-toolbar class="navbar">
-    <a class="navbar-brand" routerLink="/offers" (click)="closeMobileMenu()">
+    <a class="navbar-brand" routerLink="/" (click)="closeMobileMenu()">
       <app-brand-logo />
     </a>
 
@@ -8,11 +8,22 @@
 
     <nav class="navbar-links" aria-label="Główna nawigacja">
       @for (link of navLinks; track link.path) {
-        <a mat-button [routerLink]="link.path" routerLinkActive="active-link">
+        <a
+          mat-button
+          [routerLink]="link.path"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        >
           {{ link.label }}
         </a>
       }
     </nav>
+
+    <span class="navbar-spacer"></span>
+
+    <a matButton="filled" class="cta-button cta-button--desktop" routerLink="/sell">
+      Dodaj swoją nieruchomość
+    </a>
 
     <button
       mat-icon-button
@@ -39,11 +50,22 @@
             routerLinkActive
             #rla="routerLinkActive"
             [activated]="rla.isActive"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
             (click)="closeMobileMenu()"
           >
             {{ link.label }}
           </a>
+          <mat-divider />
         }
+
+        <a
+          matButton="filled"
+          class="cta-button cta-button--mobile"
+          routerLink="/sell"
+          (click)="closeMobileMenu()"
+        >
+          Dodaj swoją nieruchomość
+        </a>
       </mat-nav-list>
     </nav>
   }

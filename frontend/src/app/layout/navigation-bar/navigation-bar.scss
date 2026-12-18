@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .navbar-wrapper {
   position: sticky;
   top: 0;
@@ -7,7 +9,7 @@
 .navbar {
   background-color: var(--mat-sys-surface-container);
   color: var(--mat-sys-on-surface);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  border-bottom: 1px solid var(--mat-sys-surface-container-highest);
 }
 
 .navbar-brand {
@@ -30,6 +32,15 @@
   }
 }
 
+.cta-button {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mat-sys-corner-small),
+      filled-container-height: 48px,
+    )
+  );
+}
+
 .navbar-menu-button {
   display: none;
 }
@@ -37,10 +48,17 @@
 .mobile-nav {
   display: none;
   background-color: var(--mat-sys-surface-container);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  border-bottom: 1px solid var(--mat-sys-surface-container-highest);
+  padding: 0 1rem 1rem;
+
+  mat-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1070px) {
   .navbar-links {
     display: none;
   }
@@ -49,9 +67,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin-left: 8px;
   }
 
   .mobile-nav {
     display: block;
+  }
+
+  .cta-button-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .cta-button-desktop {
+    display: none;
+  }
+
+  .cta-button-mobile {
+    display: flex;
   }
 }
