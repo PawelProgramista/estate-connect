@@ -13,6 +13,6 @@ export interface Offer {
   description: string;
   status: OfferStatus;
   propertyType: PropertyType;
-  imageUrl: string;
+  imageUrl: string | null;
   createdAt: string;
 }
