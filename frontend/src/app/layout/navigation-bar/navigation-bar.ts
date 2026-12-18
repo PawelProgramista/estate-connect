@@ -5,6 +5,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BrandLogo } from '../../shared/components/brand-logo/brand-logo';
+import { AnnouncementBar } from './announcement-bar/announcement-bar';
 import { MatDividerModule } from '@angular/material/divider';
 
 interface NavLink {
@@ -23,6 +24,7 @@ interface NavLink {
     RouterLink,
     RouterLinkActive,
     BrandLogo,
+    AnnouncementBar,
   ],
   templateUrl: './navigation-bar.html',
   styleUrl: './navigation-bar.scss',
