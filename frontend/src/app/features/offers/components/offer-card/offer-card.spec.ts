@@ -1,6 +1,11 @@
+import { registerLocaleData } from '@angular/common';
+import localePolish from '@angular/common/locales/pl';
+import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Offer } from '../../offer.model';
 import { OfferCard } from './offer-card';
+
+registerLocaleData(localePolish);
 
 describe('OfferCard', () => {
   const mockOffer: Offer = {
@@ -22,6 +27,7 @@ describe('OfferCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OfferCard],
+      providers: [{ provide: LOCALE_ID, useValue: 'pl' }],
     }).compileComponents();
   });
 
@@ -42,9 +48,12 @@ describe('OfferCard', () => {
     expect(cardEl.querySelector('mat-card-title')?.textContent?.trim()).toBe(
       'Nowoczesne mieszkanie z balkonem',
     );
-    expect(cardEl.querySelector('mat-card-subtitle')?.textContent).toContain('Gdańsk, Wrzeszcz');
-    expect(cardEl.querySelector('.offer-price')?.textContent).toContain('685,000 zł');
-    expect(cardEl.textContent).toContain('54.5 m²');
+    expect(cardEl.querySelector('mat-card-subtitle')?.textContent).toContain(
+      'Gdańsk, Wrzeszcz',
+    );
+    const normalizedText = (text: string | null | undefined) => (text ?? '').replace(/\s/g, ' ');
+    expect(normalizedText(cardEl.querySelector('.offer-price')?.textContent)).toContain('685 000 zł');
+    expect(normalizedText(cardEl.textContent)).toContain('54,5 m²');
     expect(cardEl.textContent).toContain('3 pok.');
   });
 });
