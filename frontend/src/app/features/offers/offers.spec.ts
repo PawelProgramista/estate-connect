@@ -20,6 +20,8 @@ describe('Offers Page', () => {
       numberOfRooms: 3,
       description: 'Opis',
       status: 'ACTIVE',
+      propertyType: 'APARTMENT',
+      imageUrl: '/images/offers/2.jpg',
       createdAt: '2026-12-01T10:00:00Z',
     },
     {
@@ -33,6 +35,8 @@ describe('Offers Page', () => {
       numberOfRooms: 1,
       description: 'Opis 2',
       status: 'ACTIVE',
+      propertyType: 'STUDIO',
+      imageUrl: '/images/offers/2.jpg',
       createdAt: '2026-12-02T10:00:00Z',
     },
   ];

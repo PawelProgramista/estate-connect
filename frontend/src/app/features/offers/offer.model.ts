@@ -1,4 +1,5 @@
 export type OfferStatus = 'ACTIVE' | 'SOLD';
+export type PropertyType = 'APARTMENT' | 'HOUSE' | 'STUDIO';
 
 export interface Offer {
   id: number;
@@ -11,5 +12,7 @@ export interface Offer {
   numberOfRooms: number;
   description: string;
   status: OfferStatus;
+  propertyType: PropertyType;
+  imageUrl: string | null;
   createdAt: string;
 }

@@ -61,10 +61,21 @@ public class Offer {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected Offer() {}
+    @Column()
+    private String imageUrl;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Setter
+    private PropertyType propertyType;
+
+    protected Offer() {
+    }
 
     @Builder
-    public Offer(String title, String city, String district, String street, BigDecimal area, BigDecimal price, Integer numberOfRooms, String description) {
+    public Offer(String title, String city, String district, String street, BigDecimal area,
+                 BigDecimal price, Integer numberOfRooms, String description, String imageUrl,
+                 PropertyType propertyType) {
         this.title = title;
         this.city = city;
         this.district = district;
@@ -73,6 +84,8 @@ public class Offer {
         this.price = price;
         this.numberOfRooms = numberOfRooms;
         this.description = description;
+        this.imageUrl = imageUrl;
+        this.propertyType = propertyType;
     }
 
     @PrePersist

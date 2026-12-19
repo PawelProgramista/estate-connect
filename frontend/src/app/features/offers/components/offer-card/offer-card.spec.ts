@@ -19,6 +19,8 @@ describe('OfferCard', () => {
     numberOfRooms: 3,
     description: 'Jasne mieszkanie blisko komunikacji.',
     status: 'ACTIVE',
+    propertyType: 'APARTMENT',
+    imageUrl: '/images/offers/1.jpg',
     createdAt: '2026-12-01T10:00:00Z',
   };
 
