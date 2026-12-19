@@ -26,9 +26,13 @@
   align-items: center;
   gap: 0.25rem;
 
+  a:hover,
   a.active-link {
-    background-color: var(--mat-sys-secondary-container);
-    color: var(--mat-sys-on-secondary-container);
+    @include mat.button-overrides(
+      (
+        text-label-text-color: var(--mat-sys-tertiary),
+      )
+    );
   }
 }
 
@@ -36,7 +40,7 @@
   @include mat.button-overrides(
     (
       filled-container-shape: var(--mat-sys-corner-small),
-      filled-container-height: 48px,
+      filled-container-height: 3rem,
     )
   );
 }
@@ -54,7 +58,22 @@
   mat-nav-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0.5rem;
+
+    @include mat.list-overrides(
+      (
+        list-item-hover-label-text-color: var(--mat-sys-tertiary),
+      )
+    );
+
+    a.active-link {
+      @include mat.list-overrides(
+        (
+          list-item-label-text-color: var(--mat-sys-tertiary),
+          list-item-focus-label-text-color: var(--mat-sys-tertiary),
+        )
+      );
+    }
   }
 }
 
@@ -67,7 +86,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-left: 8px;
+    margin-left: 0.5rem;
   }
 
   .mobile-nav {
