@@ -40,13 +40,24 @@
   @include mat.button-overrides(
     (
       filled-container-shape: var(--mat-sys-corner-small),
-      filled-container-height: 3rem,
+      filled-container-height: 2.75rem,
     )
   );
 }
 
 .navbar-menu-button {
   display: none;
+  width: 3.25rem;
+  height: 2.75rem;
+  border-radius: var(--mat-sys-corner-small);
+
+  @include mat.icon-button-overrides(
+    (
+      container-shape: var(--mat-sys-corner-small),
+      state-layer-color: var(--app-color-beige),
+      hover-state-layer-opacity: 0.35,
+    )
+  );
 }
 
 .mobile-nav {
