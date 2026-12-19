@@ -28,6 +28,8 @@
 
   mat-icon {
     font-size: var(--mat-sys-label-large-size);
+    width: var(--mat-sys-label-large-size);
+    height: var(--mat-sys-label-large-size);
     display: inline-flex;
     align-items: center;
   }
