@@ -16,3 +16,11 @@ export interface Offer {
   imageUrl: string | null;
   createdAt: string;
 }
+
+export interface OfferFilters {
+  city?: string;
+  propertyType?: PropertyType;
+  minPrice?: number;
+  maxPrice?: number;
+  minNumberOfRooms?: number;
+}

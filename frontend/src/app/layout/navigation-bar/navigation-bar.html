@@ -1,23 +1,42 @@
 <header class="navbar-wrapper">
-  <mat-toolbar class="navbar">
-    <a class="navbar-brand" routerLink="/offers" (click)="closeMobileMenu()">
-      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">home_work</mat-icon>
-      <span>EstateConnect</span>
+  <div class="announcement-bar">
+    <span class="announcement-text">Sprzedaż nieruchomości bez kompromisów</span>
+    <a class="announcement-link" routerLink="/sell" (click)="closeMobileMenu()">
+      <span>Umów bezpłatną wycenę</span>
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">north_east</mat-icon>
+    </a>
+  </div>
+
+  <div class="navbar">
+    <a
+      class="navbar-brand"
+      routerLink="/"
+      aria-label="Estate Connect — strona główna"
+      (click)="closeMobileMenu()"
+    >
+      <span class="brand-mark" aria-hidden="true">EC</span>
+      <span class="brand-name">ESTATE <strong>CONNECT</strong></span>
     </a>
 
-    <span class="navbar-spacer"></span>
-
     <nav class="navbar-links" aria-label="Główna nawigacja">
-      @for (link of navLinks; track link.path) {
+      @for (link of navLinks; track link.label) {
         <a
-          mat-button
+          class="navbar-link"
           [routerLink]="link.path"
+          [fragment]="link.fragment"
           routerLinkActive="active-link"
+          [routerLinkActiveOptions]="link.activeOptions"
         >
           {{ link.label }}
         </a>
       }
     </nav>
+
+    <div class="navbar-actions">
+      <a mat-flat-button class="navbar-cta" routerLink="/sell" (click)="closeMobileMenu()">
+        Dodaj swoją nieruchomość
+      </a>
+    </div>
 
     <button
       mat-icon-button
@@ -32,16 +51,18 @@
         {{ isMobileMenuOpen() ? 'close' : 'menu' }}
       </mat-icon>
     </button>
-  </mat-toolbar>
+  </div>
 
   @if (isMobileMenuOpen()) {
     <nav id="mobile-nav-list" class="mobile-nav" aria-label="Menu mobilne">
       <mat-nav-list>
-        @for (link of navLinks; track link.path) {
+        @for (link of navLinks; track link.label) {
           <a
             mat-list-item
             [routerLink]="link.path"
+            [fragment]="link.fragment"
             routerLinkActive
+            [routerLinkActiveOptions]="link.activeOptions"
             #rla="routerLinkActive"
             [activated]="rla.isActive"
             (click)="closeMobileMenu()"
@@ -50,6 +71,11 @@
           </a>
         }
       </mat-nav-list>
+      <div class="mobile-nav-cta">
+        <a mat-flat-button class="navbar-cta" routerLink="/sell" (click)="closeMobileMenu()">
+          Dodaj swoją nieruchomość
+        </a>
+      </div>
     </nav>
   }
 </header>
