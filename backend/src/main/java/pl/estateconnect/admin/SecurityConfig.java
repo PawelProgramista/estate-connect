@@ -1,6 +1,7 @@
 
 package pl.estateconnect.admin;
 
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
@@ -60,6 +61,7 @@ public class SecurityConfig {
                         .securityContextRepository(securityContextRepository())
                 )
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/offers", "/api/offers/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/property-submissions").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/offers/*/inquiries").permitAll()
@@ -95,8 +97,6 @@ public class SecurityConfig {
                 Supplier<CsrfToken> csrfToken
         ) {
             this.xor.handle(request, response, csrfToken);
-
-            // Force token generation so the repository can write XSRF-TOKEN cookie.
             csrfToken.get();
         }
 
