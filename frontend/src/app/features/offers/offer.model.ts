@@ -1,5 +1,17 @@
 export type OfferStatus = 'ACTIVE' | 'SOLD';
-export type PropertyType = 'APARTMENT' | 'HOUSE' | 'STUDIO';
+
+export const PROPERTY_TYPES = ['APARTMENT', 'HOUSE', 'STUDIO'] as const;
+export type PropertyType = (typeof PROPERTY_TYPES)[number];
+
+export const PROPERTY_TYPE_LABELS: Record<PropertyType, string> = {
+  APARTMENT: 'Mieszkanie',
+  HOUSE: 'Dom',
+  STUDIO: 'Kawalerka',
+};
+
+export function isPropertyType(value: string): value is PropertyType {
+  return PROPERTY_TYPES.includes(value as PropertyType);
+}
 
 export interface Offer {
   id: number;

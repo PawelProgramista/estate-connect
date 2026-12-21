@@ -1,165 +1,37 @@
 .navbar-wrapper {
-  --nav-padding: clamp(1.25rem, 4vw, 5rem);
-  --nav-navy: color-mix(in srgb, var(--mat-sys-primary) 55%, var(--mat-sys-on-surface));
-  --nav-navy-deep: var(--mat-sys-on-surface);
-
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-.announcement-bar {
-  background-color: var(--nav-navy);
-  color: color-mix(in srgb, var(--mat-sys-on-primary) 76%, transparent);
-  min-height: 2.25rem;
-  padding: 0.4rem var(--nav-padding);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  font-size: 0.72rem;
-  line-height: 1.2;
-  box-sizing: border-box;
-}
-
-.announcement-text {
-  text-align: center;
-}
-
-.announcement-link {
-  position: absolute;
-  right: var(--nav-padding);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--mat-sys-on-primary);
-  text-decoration: none;
-  font-size: 0.74rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: opacity 160ms ease;
-
-  mat-icon {
-    font-size: 0.9rem;
-    width: 0.9rem;
-    height: 0.9rem;
-    transition: transform 160ms ease;
-  }
-
-  &:hover {
-    opacity: 0.85;
-
-    mat-icon {
-      transform: translate(2px, -2px);
-    }
-  }
-}
-
 .navbar {
-  background-color: color-mix(in srgb, var(--mat-sys-surface) 94%, transparent);
-  backdrop-filter: blur(1rem);
+  background-color: var(--mat-sys-surface-container);
   color: var(--mat-sys-on-surface);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
-  padding: 0 var(--nav-padding);
-  min-height: 5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  box-sizing: border-box;
 }
 
 .navbar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--nav-navy);
+  gap: 0.5rem;
+  color: var(--mat-sys-primary);
   text-decoration: none;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.brand-mark {
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 50%;
-  border: 1px solid var(--nav-navy);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Playfair Display', var(--app-serif-font-family);
-  font-size: 0.68rem;
+  font: var(--mat-sys-title-large);
   font-weight: 500;
-  color: var(--nav-navy);
 }
 
-.brand-name {
-  font-family: 'Manrope', Inter, sans-serif;
-  font-size: 0.87rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--nav-navy);
-
-  strong {
-    font-weight: 700;
-  }
+.navbar-spacer {
+  flex: 1 1 auto;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-}
+  gap: 0.25rem;
 
-.navbar-link {
-  color: var(--mat-sys-on-surface);
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 500;
-  white-space: nowrap;
-  padding: 0.35rem 0;
-  transition: color 160ms ease;
-
-  &:hover,
-  &.active-link {
-    color: var(--mat-sys-tertiary);
-  }
-}
-
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.navbar-cta {
-  --mdc-filled-button-container-shape: 0.5rem;
-  --mat-button-filled-container-shape: 0.5rem;
-  --mdc-filled-button-container-color: var(--nav-navy);
-  --mdc-filled-button-label-text-color: var(--mat-sys-on-primary);
-  --mat-button-filled-container-color: var(--nav-navy);
-  --mat-button-filled-label-text-color: var(--mat-sys-on-primary);
-
-  min-height: 2.75rem;
-  padding: 0.75rem 1.05rem;
-  border-radius: 0.5rem;
-  background-color: var(--nav-navy);
-  color: var(--mat-sys-on-primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-
-  &:hover {
-    --mdc-filled-button-container-color: var(--nav-navy-deep);
-    --mat-button-filled-container-color: var(--nav-navy-deep);
-
-    background-color: var(--nav-navy-deep);
-    transform: translateY(-1px);
+  a.active-link {
+    background-color: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
   }
 }
 
@@ -169,25 +41,13 @@
 
 .mobile-nav {
   display: none;
-  background-color: var(--mat-sys-surface);
+  background-color: var(--mat-sys-surface-container);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
 
-.mobile-nav-cta {
-  padding: 0.5rem 1rem 1.25rem;
-
-  .navbar-cta {
-    width: 100%;
-  }
-}
-
-@media (max-width: 1100px) {
+@media (max-width: 600px) {
   .navbar-links {
     display: none;
-  }
-
-  .navbar-actions {
-    margin-left: auto;
   }
 
   .navbar-menu-button {
@@ -198,45 +58,5 @@
 
   .mobile-nav {
     display: block;
-  }
-}
-
-@media (max-width: 800px) {
-  .announcement-text {
-    display: none;
-  }
-
-  .announcement-link {
-    position: static;
-  }
-
-  .navbar-actions {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
-  .brand-name {
-    font-size: 0.75rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar-cta,
-  .navbar-link,
-  .announcement-link {
-    transition: none;
-
-    mat-icon {
-      transition: none;
-    }
-
-    &:hover {
-      transform: none;
-
-      mat-icon {
-        transform: none;
-      }
-    }
   }
 }

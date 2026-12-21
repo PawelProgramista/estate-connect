@@ -4,11 +4,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { EMPTY, catchError, map, switchMap } from 'rxjs';
-import { OfferCard } from './components/offer-card/offer-card';
-import { Offer, OfferFilters, PropertyType } from './offer.model';
+import { OfferCard } from '../../shared/components/offer-card/offer-card';
+import { Offer, OfferFilters, isPropertyType } from './offer.model';
 import { OfferService } from './offer.service';
-
-const VALID_PROPERTY_TYPES: readonly PropertyType[] = ['APARTMENT', 'HOUSE', 'STUDIO'];
 
 @Component({
   imports: [OfferCard, MatProgressSpinnerModule, MatIconModule],
@@ -34,11 +32,6 @@ export class OffersPage implements OnInit {
           this.hasError.set(false);
 
           return this.offerService.getAllOffers(filters).pipe(
-            map((offers) =>
-              filters.propertyType
-                ? offers.filter((offer) => offer.propertyType === filters.propertyType)
-                : offers,
-            ),
             catchError(() => {
               this.offers.set([]);
               this.hasError.set(true);
@@ -64,8 +57,8 @@ export class OffersPage implements OnInit {
     }
 
     const rawPropertyType = params.get('propertyType')?.trim().toUpperCase();
-    if (rawPropertyType && VALID_PROPERTY_TYPES.includes(rawPropertyType as PropertyType)) {
-      filters.propertyType = rawPropertyType as PropertyType;
+    if (rawPropertyType && isPropertyType(rawPropertyType)) {
+      filters.propertyType = rawPropertyType;
     }
 
     const minPrice = this.parseNonNegativeNumber(params.get('minPrice'));

@@ -5,7 +5,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { Component, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { Offer, PropertyType } from '../offers/offer.model';
+import { Offer } from '../offers/offer.model';
 import { HomePage } from './home';
 
 registerLocaleData(localePolish);
@@ -140,30 +140,38 @@ describe('HomePage', () => {
     expect(el.querySelectorAll('app-offer-card').length).toBe(4);
   });
 
-  it('should navigate to /offers with selected search query params', async () => {
+  it('should navigate to /offers with selected search query params via search form DOM', async () => {
     fixture.detectChanges();
     httpTesting.expectOne('/api/offers').flush(mockOffers);
     fixture.detectChanges();
 
-    const component = fixture.componentInstance as unknown as {
-      searchForm: {
-        setValue: (value: {
-          city: string;
-          propertyType: PropertyType | '';
-          priceRange: string;
-          minNumberOfRooms: number | null;
-        }) => void;
-      };
-      onSearch: () => void;
-    };
+    const el: HTMLElement = fixture.nativeElement;
 
-    component.searchForm.setValue({
-      city: 'Gdańsk',
-      propertyType: 'APARTMENT',
-      priceRange: '500k-800k',
-      minNumberOfRooms: 3,
-    });
-    component.onSearch();
+    const cityInput = el.querySelector<HTMLInputElement>('input[formControlName="city"]')!;
+    cityInput.value = 'Gdańsk';
+    cityInput.dispatchEvent(new Event('input'));
+
+    const typeSelect = el.querySelector<HTMLSelectElement>('select[formControlName="propertyType"]')!;
+    typeSelect.value = 'APARTMENT';
+    typeSelect.dispatchEvent(new Event('change'));
+
+    const priceSelect = el.querySelector<HTMLSelectElement>('select[formControlName="priceRange"]')!;
+    const priceOption = Array.from(priceSelect.options).find(
+      (option) => option.textContent?.trim() === '500 000 – 800 000 zł',
+    )!;
+    priceSelect.value = priceOption.value;
+    priceSelect.dispatchEvent(new Event('change'));
+
+    const roomsSelect = el.querySelector<HTMLSelectElement>(
+      'select[formControlName="minNumberOfRooms"]',
+    )!;
+    const room3Option = Array.from(roomsSelect.options).find(
+      (option) => option.textContent?.trim() === '3+',
+    )!;
+    roomsSelect.value = room3Option.value;
+    roomsSelect.dispatchEvent(new Event('change'));
+
+    el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();
 
     const parsedUrl = router.parseUrl(router.url);

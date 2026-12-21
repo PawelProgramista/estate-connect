@@ -18,6 +18,10 @@ export class OfferService {
       params = params.set('city', city);
     }
 
+    if (filters?.propertyType) {
+      params = params.set('propertyType', filters.propertyType);
+    }
+
     if (filters?.minPrice !== undefined && Number.isFinite(filters.minPrice)) {
       params = params.set('minPrice', String(filters.minPrice));
     }

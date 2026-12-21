@@ -4,13 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { Offer, PropertyType } from '../../offer.model';
-
-const PROPERTY_TYPE_LABELS: Record<PropertyType, string> = {
-  APARTMENT: 'Mieszkanie',
-  HOUSE: 'Dom',
-  STUDIO: 'Kawalerka',
-};
+import { Offer, PROPERTY_TYPE_LABELS } from '../../../features/offers/offer.model';
 
 @Component({
   selector: 'app-offer-card',
