@@ -10,11 +10,13 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import pl.estateconnect.error.GlobalExceptionHandler;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -29,7 +31,7 @@ class AdminAuthControllerTests {
     private AdminAuthService adminAuthService;
 
     @Test
-    void shouldLoginWithValidCredentials() throws Exception {
+    void shouldLoginWithoutCsrfToken() throws Exception {
         String requestBody = """
                 {
                   "username": "admin",
@@ -42,7 +44,6 @@ class AdminAuthControllerTests {
         )).thenReturn(new AdminUser("admin", "hashedPassword"));
 
         mockMvc.perform(post("/api/auth/login")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
                 .andExpect(status().isOk())
@@ -65,7 +66,6 @@ class AdminAuthControllerTests {
         ));
 
         mockMvc.perform(post("/api/auth/login")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
                 .andExpect(status().isUnauthorized());
@@ -78,6 +78,16 @@ class AdminAuthControllerTests {
     }
 
     @Test
+    void shouldSetXsrfTokenCookie() throws Exception {
+        mockMvc.perform(get("/api/auth/me"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string(
+                        "Set-Cookie",
+                        containsString("XSRF-TOKEN=")
+                ));
+    }
+
+    @Test
     void shouldReturnUsernameForAuthenticatedAdmin() throws Exception {
         mockMvc.perform(get("/api/auth/me")
                         .with(user("admin")))
@@ -86,7 +96,14 @@ class AdminAuthControllerTests {
     }
 
     @Test
-    void shouldLogoutAuthenticatedAdmin() throws Exception {
+    void shouldRejectLogoutWithoutCsrfToken() throws Exception {
+        mockMvc.perform(post("/api/auth/logout")
+                        .with(user("admin")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void shouldLogoutAuthenticatedAdminWithCsrfToken() throws Exception {
         mockMvc.perform(post("/api/auth/logout")
                         .with(user("admin"))
                         .with(csrf()))

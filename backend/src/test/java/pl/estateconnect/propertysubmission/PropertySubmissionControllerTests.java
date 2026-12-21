@@ -1,11 +1,15 @@
+
 package pl.estateconnect.propertysubmission;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import pl.estateconnect.admin.SecurityConfig;
+import pl.estateconnect.error.GlobalExceptionHandler;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.mockito.ArgumentMatchers.any;
@@ -16,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(PropertySubmissionController.class)
+@Import({SecurityConfig.class, GlobalExceptionHandler.class})
 class PropertySubmissionControllerTests {
 
     @Autowired
@@ -25,7 +30,7 @@ class PropertySubmissionControllerTests {
     private PropertySubmissionService propertySubmissionService;
 
     @Test
-    void shouldCreatePropertySubmissionForValidRequest() throws Exception {
+    void shouldCreatePropertySubmissionWithoutCsrfToken() throws Exception {
         String validRequestBody = """
                 {
                   "fullName": "Jan Kowalski",
@@ -40,6 +45,7 @@ class PropertySubmissionControllerTests {
                   "contactConsent": true
                 }
                 """;
+
         when(propertySubmissionService.create(any(PropertySubmissionRequest.class)))
                 .thenReturn(new PropertySubmissionResponse(1L));
 
@@ -51,7 +57,7 @@ class PropertySubmissionControllerTests {
     }
 
     @Test
-    void shouldReturnFieldErrorsForInvalidRequest() throws Exception {
+    void shouldReturnFieldErrorsForInvalidRequestWithoutCsrfToken() throws Exception {
         String invalidRequestBody = """
                 {
                   "fullName": "",

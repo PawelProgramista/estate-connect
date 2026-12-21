@@ -1,24 +1,31 @@
+
 package pl.estateconnect.offer;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import pl.estateconnect.admin.SecurityConfig;
+import pl.estateconnect.error.GlobalExceptionHandler;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(OfferController.class)
+@Import({SecurityConfig.class, GlobalExceptionHandler.class})
 class OfferControllerTests {
 
     @Autowired
@@ -37,6 +44,19 @@ class OfferControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(1))
                 .andExpect(jsonPath("$[0].city").value("Gdańsk"));
+
+        verify(offerService).findActiveOffers(expectedFilter);
+    }
+
+    @Test
+    void shouldSetXsrfTokenCookieWhenGettingOffers() throws Exception {
+        OfferFilterRequest expectedFilter = new OfferFilterRequest(null, null, null, null, null, null);
+        when(offerService.findActiveOffers(expectedFilter)).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/offers"))
+                .andExpect(status().isOk())
+                .andExpect(cookie().exists("XSRF-TOKEN"))
+                .andExpect(cookie().httpOnly("XSRF-TOKEN", false));
 
         verify(offerService).findActiveOffers(expectedFilter);
     }
@@ -103,6 +123,29 @@ class OfferControllerTests {
                         containsInAnyOrder("minPrice", "maxPrice", "minArea", "maxArea", "minNumberOfRooms")));
 
         verifyNoInteractions(offerService);
+    }
+
+    @Test
+    void shouldReturnOfferByIdWithoutAuthentication() throws Exception {
+        OfferDto offer = sampleOfferDto();
+        when(offerService.findById(1L)).thenReturn(Optional.of(offer));
+
+        mockMvc.perform(get("/api/offers/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.city").value("Gdańsk"));
+
+        verify(offerService).findById(1L);
+    }
+
+    @Test
+    void shouldReturnNotFoundWhenOfferDoesNotExist() throws Exception {
+        when(offerService.findById(999L)).thenReturn(Optional.empty());
+
+        mockMvc.perform(get("/api/offers/999"))
+                .andExpect(status().isNotFound());
+
+        verify(offerService).findById(999L);
     }
 
     private OfferDto sampleOfferDto() {
