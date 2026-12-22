@@ -1,10 +1,16 @@
 import { Routes } from '@angular/router';
-import { OffersPage } from './features/offers/offers';
 import { AdminPage } from './features/admin/admin';
-import { SellPage } from './features/sell/sell';
 import { ContactPage } from './features/contact/contact';
+import { HomePage } from './features/home/home';
+import { OffersPage } from './features/offers/offers';
+import { SellPage } from './features/sell/sell';
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: HomePage,
+    pathMatch: 'full',
+  },
   {
     path: 'offers',
     component: OffersPage,
@@ -21,5 +27,4 @@ export const routes: Routes = [
     path: 'contact',
     component: ContactPage,
   },
-  { path: '', redirectTo: 'offers', pathMatch: 'full' },
 ];

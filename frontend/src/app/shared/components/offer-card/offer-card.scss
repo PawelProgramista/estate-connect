@@ -1,0 +1,169 @@
+@use '@angular/material' as mat;
+
+.offer-card {
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: 0.875rem,
+      outlined-outline-color: var(--mat-sys-outline-variant),
+      outlined-container-color: var(--mat-sys-surface-container-lowest),
+      title-text-size: 1.05rem,
+      title-text-line-height: 1.3,
+      title-text-weight: 500,
+      subtitle-text-size: 0.7rem,
+      subtitle-text-line-height: 1.3,
+      subtitle-text-weight: 400,
+    )
+  );
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--mat-sys-on-surface);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+
+  &:hover {
+    box-shadow: var(--app-shadow-card);
+    transform: translateY(-0.3rem);
+
+    .offer-media-image {
+      transform: scale(1.035);
+    }
+  }
+}
+
+.offer-media {
+  position: relative;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  background: var(--mat-sys-surface-container-high);
+}
+
+.offer-media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 500ms ease;
+}
+
+.offer-media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.offer-badge,
+.offer-id {
+  position: absolute;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.offer-badge {
+  top: 1rem;
+  left: 1rem;
+  padding: 0.45rem 0.7rem;
+  background: var(--mat-sys-surface-container-lowest);
+  color: var(--app-navy);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.offer-id {
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.42rem 0.65rem;
+  background: color-mix(in srgb, var(--app-navy) 82%, transparent);
+  color: var(--mat-sys-on-primary);
+  font-size: 0.6rem;
+  font-weight: 500;
+}
+
+.offer-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+}
+
+.offer-location,
+.offer-detail {
+  display: inline-flex;
+  align-items: center;
+
+  mat-icon {
+    font-size: 0.95rem;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+}
+
+.offer-location {
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.offer-detail {
+  gap: 0.3rem;
+}
+
+.offer-title {
+  margin: 0;
+  color: var(--app-navy);
+  letter-spacing: -0.025em;
+}
+
+.offer-price {
+  margin: 0.85rem 0 0;
+  color: var(--app-navy);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.offer-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.15rem 0 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.7rem;
+}
+
+.offer-cta {
+  @include mat.button-overrides(
+    (
+      outlined-container-shape: 0.5rem,
+      outlined-outline-color: color-mix(in srgb, var(--app-navy) 22%, transparent),
+      outlined-label-text-color: var(--app-navy),
+      outlined-state-layer-color: transparent,
+    )
+  );
+
+  margin-top: auto;
+  width: 100%;
+  min-height: 2.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+
+  &:hover {
+    background: var(--app-beige-soft);
+    transform: translateY(-1px);
+  }
+}

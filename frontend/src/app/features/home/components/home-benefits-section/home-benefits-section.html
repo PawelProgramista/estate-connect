@@ -1,0 +1,21 @@
+<section class="benefits-section" id="o-nas" aria-labelledby="benefits-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Dlaczego Estate Connect</p>
+    <h2 id="benefits-heading" class="section-title benefits-title">
+      Standard obsługi, który daje spokój
+    </h2>
+    <p class="section-subtitle">
+      Łączymy doświadczenie, technologię i prawdziwie osobiste podejście.
+    </p>
+  </div>
+
+  <div class="benefits-grid">
+    @for (benefit of serviceBenefits; track benefit.number) {
+      <article class="benefit-card">
+        <span class="benefit-number">{{ benefit.number }}</span>
+        <h3 class="benefit-title">{{ benefit.title }}</h3>
+        <p class="benefit-description">{{ benefit.description }}</p>
+      </article>
+    }
+  </div>
+</section>

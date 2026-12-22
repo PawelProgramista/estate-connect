@@ -1,0 +1,42 @@
+<section class="featured-section" aria-labelledby="featured-offers-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Wyróżnione oferty</p>
+
+    <h2 id="featured-offers-heading" class="section-title featured-title">
+      Nieruchomości warte uwagi
+    </h2>
+
+    <div class="section-heading-aside">
+      <p class="section-subtitle">
+        Starannie wyselekcjonowane mieszkania i apartamenty w najlepszych lokalizacjach.
+      </p>
+      <a class="section-link" routerLink="/offers">
+        <span>Zobacz wszystkie oferty</span>
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">north_east</mat-icon>
+      </a>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="offers-state" role="status" aria-live="polite">
+      <mat-spinner diameter="40" />
+      <p>Ładowanie wyróżnionych ofert...</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="offers-state offers-state-error" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error_outline</mat-icon>
+      <p>Nie udało się pobrać wyróżnionych ofert.</p>
+    </div>
+  } @else if (offers().length === 0) {
+    <div class="offers-state">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">home_work</mat-icon>
+      <p>Aktualnie brak aktywnych ofert do wyświetlenia.</p>
+    </div>
+  } @else {
+    <div class="featured-grid">
+      @for (offer of offers(); track offer.id) {
+        <app-offer-card [offer]="offer" />
+      }
+    </div>
+  }
+</section>
