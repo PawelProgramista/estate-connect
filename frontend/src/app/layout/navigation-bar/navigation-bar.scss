@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .navbar-wrapper {
   position: sticky;
   top: 0;
@@ -5,19 +7,14 @@
 }
 
 .navbar {
-  background-color: var(--mat-sys-surface-container);
+  background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  border-bottom: 1px solid var(--mat-sys-surface-container-highest);
 }
 
 .navbar-brand {
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--mat-sys-primary);
   text-decoration: none;
-  font: var(--mat-sys-title-large);
-  font-weight: 500;
 }
 
 .navbar-spacer {
@@ -29,23 +26,68 @@
   align-items: center;
   gap: 0.25rem;
 
+  a:hover,
   a.active-link {
-    background-color: var(--mat-sys-secondary-container);
-    color: var(--mat-sys-on-secondary-container);
+    @include mat.button-overrides(
+      (
+        text-label-text-color: var(--mat-sys-tertiary),
+      )
+    );
   }
+}
+
+.navbar-cta-button {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--mat-sys-corner-small),
+      filled-container-height: 2.75rem,
+    )
+  );
 }
 
 .navbar-menu-button {
   display: none;
+  width: 3.25rem;
+  height: 2.75rem;
+
+  @include mat.icon-button-overrides(
+    (
+      container-shape: var(--mat-sys-corner-small),
+      state-layer-color: var(--app-beige),
+      hover-state-layer-opacity: 0.35,
+    )
+  );
 }
 
 .mobile-nav {
   display: none;
   background-color: var(--mat-sys-surface-container);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  border-bottom: 1px solid var(--mat-sys-surface-container-highest);
+  padding: 0 1rem 1rem;
+
+  mat-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @include mat.list-overrides(
+      (
+        list-item-hover-label-text-color: var(--mat-sys-tertiary),
+      )
+    );
+
+    a.active-link {
+      @include mat.list-overrides(
+        (
+          list-item-label-text-color: var(--mat-sys-tertiary),
+          list-item-focus-label-text-color: var(--mat-sys-tertiary),
+        )
+      );
+    }
+  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1070px) {
   .navbar-links {
     display: none;
   }
@@ -54,9 +96,24 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    margin-left: 0.5rem;
   }
 
   .mobile-nav {
     display: block;
+  }
+
+  .cta-button-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .cta-button-desktop {
+    display: none;
+  }
+
+  .cta-button-mobile {
+    display: flex;
   }
 }
