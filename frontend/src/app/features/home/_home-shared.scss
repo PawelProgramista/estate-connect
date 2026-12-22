@@ -1,0 +1,24 @@
+@mixin eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mat-sys-tertiary);
+}
+
+@mixin section-title {
+  margin: 0;
+  font-size: clamp(2.15rem, 3.5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--app-navy);
+}
+
+@mixin section-subtitle {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}

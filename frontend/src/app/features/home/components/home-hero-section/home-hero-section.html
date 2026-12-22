@@ -1,0 +1,65 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <span class="eyebrow-line" aria-hidden="true"></span>
+      Nieruchomości. Osobiście.
+    </p>
+
+    <h1 class="hero-title">
+      Znajdź miejsce,
+      <br />
+      <em class="serif-accent">które nazwiesz domem.</em>
+    </h1>
+
+    <p class="hero-description">
+      Profesjonalnie przeprowadzimy Cię przez zakup lub sprzedaż nieruchomości — od pierwszej
+      rozmowy aż po bezpieczne przekazanie kluczy.
+    </p>
+
+    <div class="hero-actions">
+      <a mat-flat-button class="cta-button cta-button-primary" routerLink="/offers">
+        <span>Przeglądaj oferty</span>
+        <mat-icon iconPositionEnd fontSet="material-symbols-outlined" aria-hidden="true">
+          north_east
+        </mat-icon>
+      </a>
+      <a mat-stroked-button class="cta-button cta-button-secondary" routerLink="/sell">
+        Sprzedaj z nami
+      </a>
+    </div>
+
+    <div class="hero-proof">
+      <div class="avatar-stack" aria-hidden="true">
+        <span>AK</span>
+        <span>MS</span>
+        <span>JL</span>
+      </div>
+      <div class="hero-proof-text">
+        <strong>4,9 / 5</strong>
+        <span>na podstawie 128 opinii klientów</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img
+      src="/images/home/hero.jpg"
+      alt="Nowoczesny apartament otoczony zielenią"
+      class="hero-image"
+    />
+    <div class="hero-caption">
+      <span class="hero-caption-label">Oferta tygodnia</span>
+      @if (heroOffer(); as offer) {
+        <strong class="hero-caption-title">{{ offer.title }}</strong>
+        <small class="hero-caption-meta">
+          {{ offer.city }} · {{ offer.area | number: '1.0-0' }} m²
+        </small>
+      } @else {
+        <strong class="hero-caption-title">Wyselekcjonowane wnętrza</strong>
+        <small class="hero-caption-meta">Sprawdzone lokalizacje · pełne wsparcie</small>
+      }
+    </div>
+  </div>
+
+  <app-home-search-form [availableCities]="availableCities()" />
+</section>

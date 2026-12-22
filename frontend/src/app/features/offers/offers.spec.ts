@@ -1,6 +1,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { Offer } from './offer.model';
 import { OffersPage } from './offers';
 
@@ -44,10 +46,13 @@ describe('Offers Page', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OffersPage],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter([{ path: 'offers', component: OffersPage }]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OffersPage);
     httpTesting = TestBed.inject(HttpTestingController);
   });
 
@@ -56,6 +61,7 @@ describe('Offers Page', () => {
   });
 
   it('should show loading indicator while request is in progress and then render offer cards', () => {
+    fixture = TestBed.createComponent(OffersPage);
     fixture.detectChanges();
 
     const pageEl: HTMLElement = fixture.nativeElement;
@@ -71,6 +77,7 @@ describe('Offers Page', () => {
   });
 
   it('should show empty message when there are no offers', () => {
+    fixture = TestBed.createComponent(OffersPage);
     fixture.detectChanges();
 
     const req = httpTesting.expectOne('/api/offers');
@@ -83,6 +90,7 @@ describe('Offers Page', () => {
   });
 
   it('should show error message when request fails', () => {
+    fixture = TestBed.createComponent(OffersPage);
     fixture.detectChanges();
 
     const req = httpTesting.expectOne('/api/offers');
@@ -92,5 +100,29 @@ describe('Offers Page', () => {
     const pageEl: HTMLElement = fixture.nativeElement;
     expect(pageEl.querySelector('.offers-error')).toBeTruthy();
     expect(pageEl.textContent).toContain('Nie udało się pobrać ofert.');
+  });
+
+  it('should forward query parameters including propertyType from URL to GET /api/offers', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(
+      '/offers?city=Gda%C5%84sk&propertyType=APARTMENT&minPrice=500000&maxPrice=800000&minNumberOfRooms=3',
+      OffersPage,
+    );
+
+    const req = httpTesting.expectOne(
+      (request) =>
+        request.url === '/api/offers' &&
+        request.params.get('city') === 'Gdańsk' &&
+        request.params.get('propertyType') === 'APARTMENT' &&
+        request.params.get('minPrice') === '500000' &&
+        request.params.get('maxPrice') === '800000' &&
+        request.params.get('minNumberOfRooms') === '3',
+    );
+    expect(req.request.method).toBe('GET');
+    req.flush([mockOffers[0]]);
+    harness.detectChanges();
+
+    const pageEl: HTMLElement = harness.routeNativeElement!;
+    expect(pageEl.querySelectorAll('app-offer-card').length).toBe(1);
   });
 });

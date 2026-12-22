@@ -1,0 +1,48 @@
+<mat-card class="offer-card" appearance="outlined">
+  <div class="offer-media">
+    @if (offer().imageUrl; as imageUrl) {
+      <img [src]="imageUrl" [alt]="offer().title" class="offer-media-image" loading="lazy" />
+    } @else {
+      <div class="offer-media-placeholder" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">home_work</mat-icon>
+      </div>
+    }
+
+    <span class="offer-badge">{{ propertyTypeLabel() }}</span>
+    <span class="offer-id">ID: N-{{ offer().id }}</span>
+  </div>
+
+  <div class="offer-body">
+    <mat-card-subtitle class="offer-location">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">location_on</mat-icon>
+      <span>{{ offer().city }}, {{ offer().district }}</span>
+    </mat-card-subtitle>
+
+    <mat-card-title class="offer-title">{{ offer().title }}</mat-card-title>
+
+    <p class="offer-price">{{ offer().price | number: '1.0-0' }} zł</p>
+
+    <div class="offer-details">
+      <span class="offer-detail">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">meeting_room</mat-icon>
+        <span>{{ offer().numberOfRooms }} pok.</span>
+      </span>
+
+      <span class="offer-detail">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">square_foot</mat-icon>
+        <span>{{ offer().area | number: '1.0-2' }} m²</span>
+      </span>
+
+      @if (pricePerSqm(); as sqmPrice) {
+        <span class="offer-detail offer-detail-sqm">{{ sqmPrice | number: '1.0-0' }} zł/m²</span>
+      }
+    </div>
+
+    <button type="button" mat-stroked-button class="offer-cta" (click)="onViewDetails()">
+      <span>Zobacz szczegóły</span>
+      <mat-icon iconPositionEnd fontSet="material-symbols-outlined" aria-hidden="true">
+        north_east
+      </mat-icon>
+    </button>
+  </div>
+</mat-card>

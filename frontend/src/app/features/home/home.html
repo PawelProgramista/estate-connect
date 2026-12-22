@@ -1,0 +1,15 @@
+<div class="home-page">
+  <app-home-hero-section
+    [heroOffer]="heroOffer()"
+    [availableCities]="availableCities()"
+  />
+  <app-home-trust-strip />
+  <app-home-featured-section
+    [offers]="featuredOffers()"
+    [isLoading]="isLoadingOffers()"
+    [hasError]="hasOffersError()"
+  />
+  <app-home-seller-section />
+  <app-home-benefits-section />
+  <app-home-contact-cta-section />
+</div>

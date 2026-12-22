@@ -1,0 +1,125 @@
+@use '../../home-shared' as shared;
+
+.seller-section {
+  background: var(--app-navy);
+  color: var(--mat-sys-on-primary);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  margin: 0 var(--app-page-padding);
+  min-height: 40rem;
+}
+
+.seller-visual {
+  margin: 1rem 0 1rem 1rem;
+  overflow: hidden;
+  position: relative;
+  background: var(--app-navy-deep);
+}
+
+.seller-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.seller-metric {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--mat-sys-surface-container-lowest);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  strong {
+    font-size: 1.65rem;
+    line-height: 1.1;
+    color: var(--mat-sys-tertiary);
+  }
+
+  span {
+    font-size: 0.65rem;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.seller-content {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4rem clamp(2rem, 5vw, 6rem);
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  @include shared.eyebrow;
+  color: var(--app-beige);
+}
+
+.section-title {
+  @include shared.section-title;
+  color: var(--mat-sys-on-primary);
+}
+
+.seller-description {
+  margin: 1.5rem 0 0;
+  opacity: 0.68;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.seller-steps {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--mat-sys-on-primary) 82%, transparent);
+  }
+}
+
+.step-number {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--app-beige) 45%, transparent);
+  color: var(--app-beige);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.57rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+  .seller-section {
+    grid-template-columns: 1fr;
+    margin: 0;
+    min-height: auto;
+  }
+
+  .seller-visual {
+    margin: 1rem 1rem 0;
+    min-height: 24rem;
+  }
+
+  .seller-content {
+    padding: 2.5rem var(--app-page-padding) 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .seller-cta {
+    width: 100%;
+  }
+}

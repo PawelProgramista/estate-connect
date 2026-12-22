@@ -1,0 +1,8 @@
+<section class="trust-strip" aria-label="Nasze wyniki">
+  @for (metric of trustMetrics; track metric.label) {
+    <div class="trust-item">
+      <strong class="trust-value">{{ metric.value }}</strong>
+      <span class="trust-label">{{ metric.label }}</span>
+    </div>
+  }
+</section>

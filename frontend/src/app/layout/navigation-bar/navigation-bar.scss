@@ -7,7 +7,7 @@
 }
 
 .navbar {
-  background-color: var(--mat-sys-surface-container);
+  background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   border-bottom: 1px solid var(--mat-sys-surface-container-highest);
 }
@@ -36,7 +36,7 @@
   }
 }
 
-.cta-button {
+.navbar-cta-button {
   @include mat.button-overrides(
     (
       filled-container-shape: var(--mat-sys-corner-small),
@@ -53,7 +53,7 @@
   @include mat.icon-button-overrides(
     (
       container-shape: var(--mat-sys-corner-small),
-      state-layer-color: var(--app-color-beige),
+      state-layer-color: var(--app-beige),
       hover-state-layer-opacity: 0.35,
     )
   );

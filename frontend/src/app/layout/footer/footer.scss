@@ -7,15 +7,14 @@
 }
 
 .footer-container {
-  max-width: 1200px;
   margin: 0 auto;
-  padding: 3rem 2.5rem 2rem;
+  padding: 3rem var(--app-page-padding) 2rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 2rem;
+  gap: 3rem 2rem;
   margin-bottom: 4rem;
 }
 
@@ -95,6 +94,10 @@
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 

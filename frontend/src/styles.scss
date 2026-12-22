@@ -5,7 +5,14 @@
 html {
   height: 100%;
   --app-serif-font-family: 'Playfair Display', Georgia, serif;
-  --app-color-beige: #d8c5a5;
+  --app-page-padding: clamp(1.25rem, 4vw, 5rem);
+  --app-section-space: clamp(5rem, 9vw, 8.5rem);
+  --app-navy: color-mix(in srgb, var(--mat-sys-primary) 55%, var(--mat-sys-on-surface));
+  --app-navy-deep: var(--mat-sys-on-surface);
+  --app-beige: #d8c5a5;
+  --app-beige-soft: #eee6d7;
+  --app-shadow-card: 0 1.25rem 3.5rem rgba(23, 43, 58, 0.08);
+  --app-hero-overlay: rgba(12, 31, 43, 0.38);
 
   @include mat.theme(
     (
@@ -16,11 +23,11 @@ html {
       ),
       typography: (
         plain-family: (
-          Inter,
+          Manrope,
           sans-serif,
         ),
         brand-family: (
-          Inter,
+          Manrope,
           sans-serif,
         ),
       ),
@@ -48,5 +55,88 @@ body {
 .serif-accent {
   font-family: var(--app-serif-font-family);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
+}
+
+.cta-button {
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 0.5rem,
+      outlined-container-shape: 0.5rem,
+    )
+  );
+
+  min-height: 3.65rem;
+  padding: 1rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.cta-button-primary {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--app-navy),
+      filled-label-text-color: var(--mat-sys-on-primary),
+    )
+  );
+
+  &:hover {
+    @include mat.button-overrides(
+      (
+        filled-container-color: var(--app-navy-deep),
+      )
+    );
+  }
+}
+
+.cta-button-secondary {
+  @include mat.button-overrides(
+    (
+      outlined-outline-color: color-mix(in srgb, var(--app-navy) 22%, transparent),
+      outlined-label-text-color: var(--app-navy),
+      outlined-state-layer-color: transparent,
+    )
+  );
+
+  &:hover {
+    background-color: var(--app-beige-soft);
+  }
+}
+
+.cta-button-light {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--mat-sys-surface-container-lowest),
+      filled-label-text-color: var(--app-navy),
+    )
+  );
+
+  &:hover {
+    @include mat.button-overrides(
+      (
+        filled-container-color: var(--mat-sys-surface),
+      )
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

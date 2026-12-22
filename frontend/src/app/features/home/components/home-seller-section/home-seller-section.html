@@ -1,0 +1,40 @@
+<section class="seller-section" aria-labelledby="seller-section-heading">
+  <div class="seller-visual">
+    <img
+      src="/images/home/seller.jpg"
+      alt="Jasne, eleganckie wnętrze mieszkania przygotowanego do sprzedaży"
+      class="seller-image"
+    />
+    <div class="seller-metric">
+      <strong>+11,8%</strong>
+      <span>wyższa cena sprzedaży*</span>
+    </div>
+  </div>
+
+  <div class="seller-content">
+    <p class="eyebrow">Sprzedaj z nami</p>
+    <h2 id="seller-section-heading" class="section-title">
+      Chcesz sprzedać mieszkanie? Zajmiemy się tym za Ciebie.
+    </h2>
+    <p class="seller-description">
+      Od rzetelnej wyceny, przez przygotowanie oferty premium, po negocjacje i formalności —
+      wszystko prowadzimy za Ciebie.
+    </p>
+
+    <ol class="seller-steps">
+      @for (step of sellerSteps; track step.number) {
+        <li>
+          <span class="step-number">{{ step.number }}</span>
+          <span>{{ step.text }}</span>
+        </li>
+      }
+    </ol>
+
+    <a mat-flat-button class="cta-button cta-button-light seller-cta" routerLink="/sell">
+      <span>Zgłoś nieruchomość</span>
+      <mat-icon iconPositionEnd fontSet="material-symbols-outlined" aria-hidden="true">
+        north_east
+      </mat-icon>
+    </a>
+  </div>
+</section>
