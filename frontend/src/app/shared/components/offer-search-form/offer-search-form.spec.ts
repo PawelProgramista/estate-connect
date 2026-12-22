@@ -1,25 +1,26 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { HomeSearchForm } from './home-search-form';
+import { OfferSearchForm } from './offer-search-form';
 
 @Component({ template: '' })
 class DummyOffersPage {}
 
-describe('HomeSearchForm', () => {
+describe('OfferSearchForm', () => {
   let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomeSearchForm],
+      imports: [OfferSearchForm],
       providers: [provideRouter([{ path: 'offers', component: DummyOffersPage }])],
     }).compileComponents();
 
     router = TestBed.inject(Router);
   });
 
-  it('should submit selected form controls as /offers query params', async () => {
-    const fixture = TestBed.createComponent(HomeSearchForm);
+  it('should submit selected compact form controls as /offers query params', async () => {
+    const fixture = TestBed.createComponent(OfferSearchForm);
+    fixture.componentRef.setInput('variant', 'compact');
     fixture.componentRef.setInput('availableCities', ['Gdańsk', 'Gdynia']);
     fixture.detectChanges();
 

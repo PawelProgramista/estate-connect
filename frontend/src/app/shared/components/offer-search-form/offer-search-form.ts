@@ -1,44 +1,33 @@
 import { Component, inject, input } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { FormBuilder } from '@angular/forms';
 import { Params, Router } from '@angular/router';
 import {
   PROPERTY_TYPES,
   PROPERTY_TYPE_LABELS,
   PropertyType,
-} from '../../../offers/offer.model';
+} from '../../../features/offers/offer.model';
+import { OfferSearchFormCompact } from './offer-search-form-compact/offer-search-form-compact';
+import {
+  OfferSearchFormVariant,
+  PriceRange,
+  PriceRangeOption,
+  PropertyTypeOption,
+  RoomOption,
+} from './offer-search-form.model';
 
-interface PropertyTypeOption {
-  readonly value: PropertyType | '';
-  readonly label: string;
-}
-
-export interface PriceRange {
-  readonly minPrice?: number;
-  readonly maxPrice?: number;
-}
-
-interface PriceRangeOption {
-  readonly range: PriceRange | null;
-  readonly label: string;
-}
-
-interface RoomOption {
-  readonly value: number | null;
-  readonly label: string;
-}
+export type { OfferSearchFormVariant, PriceRange } from './offer-search-form.model';
 
 @Component({
-  selector: 'app-home-search-form',
-  imports: [ReactiveFormsModule, MatButtonModule, MatIconModule],
-  templateUrl: './home-search-form.html',
-  styleUrl: './home-search-form.scss',
+  imports: [OfferSearchFormCompact],
+  selector: 'app-offer-search-form',
+  styleUrl: './offer-search-form.scss',
+  templateUrl: './offer-search-form.html',
 })
-export class HomeSearchForm {
+export class OfferSearchForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
 
+  readonly variant = input<OfferSearchFormVariant>('sidebar');
   readonly availableCities = input<readonly string[]>([]);
 
   protected readonly propertyTypeOptions: readonly PropertyTypeOption[] = [

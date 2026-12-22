@@ -1,7 +1,7 @@
 <form
   class="search-panel"
-  [formGroup]="searchForm"
-  (ngSubmit)="onSearch()"
+  [formGroup]="form()"
+  (ngSubmit)="submitSearch.emit()"
   aria-label="Wyszukiwarka nieruchomości"
 >
   <label class="search-field">
@@ -11,9 +11,9 @@
       class="search-control"
       formControlName="city"
       placeholder="Wszystkie miasta"
-      list="home-city-options"
+      list="offer-search-city-options"
     />
-    <datalist id="home-city-options">
+    <datalist id="offer-search-city-options">
       @for (city of availableCities(); track city) {
         <option [value]="city"></option>
       }
@@ -23,7 +23,7 @@
   <label class="search-field">
     <span class="search-field-label">Rodzaj nieruchomości</span>
     <select class="search-control search-select" formControlName="propertyType">
-      @for (option of propertyTypeOptions; track option.value) {
+      @for (option of propertyTypeOptions(); track option.value) {
         <option [value]="option.value">{{ option.label }}</option>
       }
     </select>
@@ -32,7 +32,7 @@
   <label class="search-field">
     <span class="search-field-label">Zakres cenowy</span>
     <select class="search-control search-select" formControlName="priceRange">
-      @for (option of priceRangeOptions; track option.label) {
+      @for (option of priceRangeOptions(); track option.label) {
         <option [ngValue]="option.range">{{ option.label }}</option>
       }
     </select>
@@ -41,7 +41,7 @@
   <label class="search-field">
     <span class="search-field-label">Liczba pokoi</span>
     <select class="search-control search-select" formControlName="minNumberOfRooms">
-      @for (option of roomOptions; track option.label) {
+      @for (option of roomOptions(); track option.label) {
         <option [ngValue]="option.value">{{ option.label }}</option>
       }
     </select>
