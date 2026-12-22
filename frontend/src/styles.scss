@@ -125,6 +125,39 @@ body {
   }
 }
 
+.filter-autocomplete-panel {
+  @include mat.autocomplete-overrides(
+    (
+      container-shape: 0.5rem,
+      container-elevation-shadow: var(--app-shadow-card),
+      background-color: var(--mat-sys-surface-container-lowest),
+    )
+  );
+
+  @include mat.option-overrides(
+    (
+      label-text-color: var(--app-navy),
+      label-text-size: 0.875rem,
+      label-text-font: inherit,
+      hover-state-layer-color: var(--mat-sys-surface-container-low),
+      focus-state-layer-color: var(--mat-sys-surface-container-low),
+      selected-state-layer-color: color-mix(in srgb, var(--mat-sys-tertiary) 12%, transparent),
+      selected-state-label-text-color: var(--app-navy),
+    )
+  );
+
+  &.mat-mdc-autocomplete-panel {
+    margin-top: 0.25rem;
+    padding: 0.25rem 0;
+    border: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .mat-mdc-option {
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,0 +1,122 @@
+<form
+  class="search-panel"
+  [formGroup]="form()"
+  (ngSubmit)="submitSearch.emit()"
+  aria-label="Filtry ofert"
+>
+  <div class="form-header">
+    <h3 class="form-title">Filtry</h3>
+    <button type="button" class="clear-button" (click)="resetSearch.emit()">Wyczyść</button>
+  </div>
+
+  <label class="filter-field">
+    <span class="filter-label">Miasto</span>
+    <input
+      type="text"
+      class="filter-control filter-select"
+      formControlName="city"
+      placeholder="Wszystkie"
+      [matAutocomplete]="cityAuto"
+    />
+  </label>
+  <mat-autocomplete
+    #cityAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (city of availableCities(); track city) {
+      <mat-option [value]="city">{{ city }}</mat-option>
+    }
+  </mat-autocomplete>
+
+  <label class="filter-field">
+    <span class="filter-label">Dzielnica</span>
+    <input
+      type="text"
+      class="filter-control filter-select"
+      formControlName="district"
+      placeholder="Wszystkie"
+      [matAutocomplete]="districtAuto"
+    />
+  </label>
+  <mat-autocomplete
+    #districtAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (district of availableDistricts(); track district) {
+      <mat-option [value]="district">{{ district }}</mat-option>
+    }
+  </mat-autocomplete>
+
+  <div class="filter-row">
+    <label class="filter-field">
+      <span class="filter-label">Cena min.</span>
+      <input
+        type="number"
+        min="0"
+        class="filter-control"
+        formControlName="minPrice"
+        placeholder="500 000 zł"
+      />
+    </label>
+
+    <label class="filter-field">
+      <span class="filter-label">Cena maks.</span>
+      <input
+        type="number"
+        min="0"
+        class="filter-control"
+        formControlName="maxPrice"
+        placeholder="4 000 000 zł"
+      />
+    </label>
+  </div>
+
+  <div class="filter-row">
+    <label class="filter-field">
+      <span class="filter-label">Pow. min.</span>
+      <input
+        type="number"
+        min="0"
+        class="filter-control"
+        formControlName="minArea"
+        placeholder="40 m²"
+      />
+    </label>
+
+    <label class="filter-field">
+      <span class="filter-label">Pow. maks.</span>
+      <input
+        type="number"
+        min="0"
+        class="filter-control"
+        formControlName="maxArea"
+        placeholder="180 m²"
+      />
+    </label>
+  </div>
+
+  <label class="filter-field">
+    <span class="filter-label">Liczba pokoi</span>
+    <select class="filter-control" formControlName="minNumberOfRooms">
+      @for (option of roomOptions(); track option.label) {
+        <option [ngValue]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="filter-field">
+    <span class="filter-label">Typ nieruchomości</span>
+    <select class="filter-control" formControlName="propertyType">
+      @for (option of propertyTypeOptions(); track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </label>
+
+  <button mat-flat-button type="submit" class="cta-button cta-button-primary search-submit">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search</mat-icon>
+    <span>Pokaż wyniki</span>
+  </button>
+</form>

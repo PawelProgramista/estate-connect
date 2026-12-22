@@ -1,4 +1,5 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder } from '@angular/forms';
 import { Params, Router } from '@angular/router';
 import {
@@ -14,11 +15,12 @@ import {
   PropertyTypeOption,
   RoomOption,
 } from './offer-search-form.model';
+import { OfferSearchFormSidebar } from './offer-search-form-sidebar/offer-search-form-sidebar';
 
 export type { OfferSearchFormVariant, PriceRange } from './offer-search-form.model';
 
 @Component({
-  imports: [OfferSearchFormCompact],
+  imports: [OfferSearchFormCompact, OfferSearchFormSidebar],
   selector: 'app-offer-search-form',
   styleUrl: './offer-search-form.scss',
   templateUrl: './offer-search-form.html',
@@ -29,6 +31,7 @@ export class OfferSearchForm {
 
   readonly variant = input<OfferSearchFormVariant>('sidebar');
   readonly availableCities = input<readonly string[]>([]);
+  readonly availableDistricts = input<readonly string[]>([]);
 
   protected readonly propertyTypeOptions: readonly PropertyTypeOption[] = [
     { value: '', label: 'Wszystkie' },
@@ -56,13 +59,41 @@ export class OfferSearchForm {
 
   protected readonly searchForm = this.formBuilder.nonNullable.group({
     city: [''],
+    district: [''],
     propertyType: ['' as PropertyType | ''],
     priceRange: [null as PriceRange | null],
+    minPrice: [null as number | null],
+    maxPrice: [null as number | null],
+    minArea: [null as number | null],
+    maxArea: [null as number | null],
     minNumberOfRooms: [null as number | null],
   });
 
+  private readonly cityQuery = toSignal(this.searchForm.controls.city.valueChanges, {
+    initialValue: this.searchForm.controls.city.value,
+  });
+
+  protected readonly filteredCities = computed(() => {
+    const query = this.cityQuery().trim().toLocaleLowerCase('pl');
+    const cities = this.availableCities();
+    if (!query) {
+      return cities;
+    }
+    return cities.filter((city) => city.toLocaleLowerCase('pl').includes(query));
+  });
+
   protected onSearch(): void {
-    const { city, propertyType, priceRange, minNumberOfRooms } = this.searchForm.getRawValue();
+    const {
+      city,
+      district,
+      propertyType,
+      priceRange,
+      minPrice,
+      maxPrice,
+      minArea,
+      maxArea,
+      minNumberOfRooms,
+    } = this.searchForm.getRawValue();
     const queryParams: Params = {};
 
     const trimmedCity = city.trim();
@@ -70,16 +101,34 @@ export class OfferSearchForm {
       queryParams['city'] = trimmedCity;
     }
 
+    const trimmedDistrict = district.trim();
+    if (trimmedDistrict) {
+      queryParams['district'] = trimmedDistrict;
+    }
+
     if (propertyType) {
       queryParams['propertyType'] = propertyType;
     }
 
-    if (priceRange?.minPrice !== undefined) {
-      queryParams['minPrice'] = priceRange.minPrice;
+    const effectiveMinPrice =
+      this.variant() === 'compact' ? priceRange?.minPrice : (minPrice ?? undefined);
+    const effectiveMaxPrice =
+      this.variant() === 'compact' ? priceRange?.maxPrice : (maxPrice ?? undefined);
+
+    if (effectiveMinPrice !== undefined) {
+      queryParams['minPrice'] = effectiveMinPrice;
     }
 
-    if (priceRange?.maxPrice !== undefined) {
-      queryParams['maxPrice'] = priceRange.maxPrice;
+    if (effectiveMaxPrice !== undefined) {
+      queryParams['maxPrice'] = effectiveMaxPrice;
+    }
+
+    if (minArea !== null) {
+      queryParams['minArea'] = minArea;
+    }
+
+    if (maxArea !== null) {
+      queryParams['maxArea'] = maxArea;
     }
 
     if (minNumberOfRooms !== null) {
@@ -87,5 +136,9 @@ export class OfferSearchForm {
     }
 
     void this.router.navigate(['/offers'], { queryParams });
+  }
+
+  protected onReset(): void {
+    this.searchForm.reset();
   }
 }
