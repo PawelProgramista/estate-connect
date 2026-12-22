@@ -11,7 +11,7 @@
   <app-offer-search-form-sidebar
     [form]="searchForm"
     [availableCities]="filteredCities()"
-    [availableDistricts]="availableDistricts()"
+    [availableDistricts]="filteredDistricts()"
     [propertyTypeOptions]="propertyTypeOptions"
     [roomOptions]="roomOptions"
     (submitSearch)="onSearch()"

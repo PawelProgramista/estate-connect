@@ -92,7 +92,7 @@
     box-shadow 150ms ease;
 
   &::placeholder {
-    color: var(--mat-sys-on-surface-variant);
+    color: color-mix(in srgb, var(--mat-sys-on-surface-variant) 60%, transparent);
     opacity: 1;
   }
 

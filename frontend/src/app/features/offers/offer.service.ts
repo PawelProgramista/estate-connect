@@ -30,6 +30,14 @@ export class OfferService {
       params = params.set('maxPrice', String(filters.maxPrice));
     }
 
+    if (filters?.minArea !== undefined && Number.isFinite(filters.minArea)) {
+      params = params.set('minArea', String(filters.minArea));
+    }
+
+    if (filters?.maxArea !== undefined && Number.isFinite(filters.maxArea)) {
+      params = params.set('maxArea', String(filters.maxArea));
+    }
+
     if (
       filters?.minNumberOfRooms !== undefined &&
       Number.isInteger(filters.minNumberOfRooms) &&

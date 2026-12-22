@@ -34,5 +34,7 @@ export interface OfferFilters {
   propertyType?: PropertyType;
   minPrice?: number;
   maxPrice?: number;
+  minArea?: number;
+  maxArea?: number;
   minNumberOfRooms?: number;
 }

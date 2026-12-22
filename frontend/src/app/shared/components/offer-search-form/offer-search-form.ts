@@ -1,8 +1,9 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder } from '@angular/forms';
 import { Params, Router } from '@angular/router';
 import {
+  OfferFilters,
   PROPERTY_TYPES,
   PROPERTY_TYPE_LABELS,
   PropertyType,
@@ -30,6 +31,7 @@ export class OfferSearchForm {
   private readonly router = inject(Router);
 
   readonly variant = input<OfferSearchFormVariant>('sidebar');
+  readonly initialFilters = input<OfferFilters | null>(null);
   readonly availableCities = input<readonly string[]>([]);
   readonly availableDistricts = input<readonly string[]>([]);
 
@@ -73,6 +75,10 @@ export class OfferSearchForm {
     initialValue: this.searchForm.controls.city.value,
   });
 
+  private readonly districtQuery = toSignal(this.searchForm.controls.district.valueChanges, {
+    initialValue: this.searchForm.controls.district.value,
+  });
+
   protected readonly filteredCities = computed(() => {
     const query = this.cityQuery().trim().toLocaleLowerCase('pl');
     const cities = this.availableCities();
@@ -81,6 +87,37 @@ export class OfferSearchForm {
     }
     return cities.filter((city) => city.toLocaleLowerCase('pl').includes(query));
   });
+
+  protected readonly filteredDistricts = computed(() => {
+    const query = this.districtQuery().trim().toLocaleLowerCase('pl');
+    const districts = this.availableDistricts();
+    if (!query) {
+      return districts;
+    }
+    return districts.filter((district) => district.toLocaleLowerCase('pl').includes(query));
+  });
+
+  constructor() {
+    effect(() => {
+      const filters = this.initialFilters();
+      if (!filters) {
+        return;
+      }
+
+      this.searchForm.patchValue(
+        {
+          city: filters.city ?? '',
+          propertyType: filters.propertyType ?? '',
+          minPrice: filters.minPrice ?? null,
+          maxPrice: filters.maxPrice ?? null,
+          minArea: filters.minArea ?? null,
+          maxArea: filters.maxArea ?? null,
+          minNumberOfRooms: filters.minNumberOfRooms ?? null,
+        },
+        { emitEvent: false },
+      );
+    });
+  }
 
   protected onSearch(): void {
     const {
@@ -140,5 +177,8 @@ export class OfferSearchForm {
 
   protected onReset(): void {
     this.searchForm.reset();
+    if (this.variant() === 'sidebar') {
+      void this.router.navigate(['/offers']);
+    }
   }
 }
