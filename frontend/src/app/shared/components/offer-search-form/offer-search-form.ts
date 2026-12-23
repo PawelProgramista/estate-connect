@@ -1,6 +1,6 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, LOCALE_ID, computed, effect, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder } from '@angular/forms';
+import { AbstractControl, FormBuilder, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Params, Router } from '@angular/router';
 import {
   OfferFilters,
@@ -15,10 +15,22 @@ import {
   PriceRangeOption,
   PropertyTypeOption,
   RoomOption,
+  formatFormattedNumber,
+  parseFormattedNumber,
 } from './offer-search-form.model';
 import { OfferSearchFormSidebar } from './offer-search-form-sidebar/offer-search-form-sidebar';
 
 export type { OfferSearchFormVariant, PriceRange } from './offer-search-form.model';
+
+function nonNegativeFormattedNumberValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value as string | number | null;
+    if (value === null || value === undefined || String(value).trim() === '') {
+      return null;
+    }
+    return parseFormattedNumber(value) !== undefined ? null : { invalidNumber: true };
+  };
+}
 
 @Component({
   imports: [OfferSearchFormCompact, OfferSearchFormSidebar],
@@ -29,6 +41,7 @@ export type { OfferSearchFormVariant, PriceRange } from './offer-search-form.mod
 export class OfferSearchForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly locale = inject(LOCALE_ID);
 
   readonly variant = input<OfferSearchFormVariant>('sidebar');
   readonly initialFilters = input<OfferFilters | null>(null);
@@ -64,10 +77,10 @@ export class OfferSearchForm {
     district: [''],
     propertyType: ['' as PropertyType | ''],
     priceRange: [null as PriceRange | null],
-    minPrice: [null as number | null],
-    maxPrice: [null as number | null],
-    minArea: [null as number | null],
-    maxArea: [null as number | null],
+    minPrice: ['' as string | number | null, nonNegativeFormattedNumberValidator()],
+    maxPrice: ['' as string | number | null, nonNegativeFormattedNumberValidator()],
+    minArea: ['' as string | number | null, nonNegativeFormattedNumberValidator()],
+    maxArea: ['' as string | number | null, nonNegativeFormattedNumberValidator()],
     minNumberOfRooms: [null as number | null],
   });
 
@@ -108,10 +121,14 @@ export class OfferSearchForm {
         {
           city: filters.city ?? '',
           propertyType: filters.propertyType ?? '',
-          minPrice: filters.minPrice ?? null,
-          maxPrice: filters.maxPrice ?? null,
-          minArea: filters.minArea ?? null,
-          maxArea: filters.maxArea ?? null,
+          minPrice:
+            filters.minPrice != null ? formatFormattedNumber(filters.minPrice, this.locale) : '',
+          maxPrice:
+            filters.maxPrice != null ? formatFormattedNumber(filters.maxPrice, this.locale) : '',
+          minArea:
+            filters.minArea != null ? formatFormattedNumber(filters.minArea, this.locale) : '',
+          maxArea:
+            filters.maxArea != null ? formatFormattedNumber(filters.maxArea, this.locale) : '',
           minNumberOfRooms: filters.minNumberOfRooms ?? null,
         },
         { emitEvent: false },
@@ -120,6 +137,11 @@ export class OfferSearchForm {
   }
 
   protected onSearch(): void {
+    if (this.variant() === 'sidebar' && this.searchForm.invalid) {
+      this.searchForm.markAllAsTouched();
+      return;
+    }
+
     const {
       city,
       district,
@@ -148,9 +170,9 @@ export class OfferSearchForm {
     }
 
     const effectiveMinPrice =
-      this.variant() === 'compact' ? priceRange?.minPrice : (minPrice ?? undefined);
+      this.variant() === 'compact' ? priceRange?.minPrice : parseFormattedNumber(minPrice);
     const effectiveMaxPrice =
-      this.variant() === 'compact' ? priceRange?.maxPrice : (maxPrice ?? undefined);
+      this.variant() === 'compact' ? priceRange?.maxPrice : parseFormattedNumber(maxPrice);
 
     if (effectiveMinPrice !== undefined) {
       queryParams['minPrice'] = effectiveMinPrice;
@@ -160,12 +182,14 @@ export class OfferSearchForm {
       queryParams['maxPrice'] = effectiveMaxPrice;
     }
 
-    if (minArea !== null) {
-      queryParams['minArea'] = minArea;
+    const parsedMinArea = parseFormattedNumber(minArea);
+    if (parsedMinArea !== undefined) {
+      queryParams['minArea'] = parsedMinArea;
     }
 
-    if (maxArea !== null) {
-      queryParams['maxArea'] = maxArea;
+    const parsedMaxArea = parseFormattedNumber(maxArea);
+    if (parsedMaxArea !== undefined) {
+      queryParams['maxArea'] = parsedMaxArea;
     }
 
     if (minNumberOfRooms !== null) {

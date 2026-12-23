@@ -21,3 +21,33 @@ export interface RoomOption {
   readonly value: number | null;
   readonly label: string;
 }
+
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+function getNumberFormatter(locale: string): Intl.NumberFormat {
+  let formatter = numberFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    numberFormatters.set(locale, formatter);
+  }
+  return formatter;
+}
+
+export function parseFormattedNumber(value: string | number | null): number | undefined {
+  if (value === null || value === undefined) {
+    return undefined;
+  }
+  if (typeof value === 'number') {
+    return Number.isFinite(value) && value >= 0 ? value : undefined;
+  }
+  const normalized = value.replace(/\s+/g, '').replace(',', '.');
+  if (normalized === '') {
+    return undefined;
+  }
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
+}
+
+export function formatFormattedNumber(value: number, locale = 'pl'): string {
+  return getNumberFormatter(locale).format(value);
+}

@@ -53,23 +53,33 @@
     <label class="filter-field">
       <span class="filter-label">Cena min.</span>
       <input
-        type="number"
-        min="0"
+        type="text"
+        inputmode="numeric"
         class="filter-control"
         formControlName="minPrice"
         placeholder="500 000 zł"
+        [attr.aria-invalid]="isFieldInvalid('minPrice') || null"
+        (blur)="formatNumericControl('minPrice')"
       />
+      @if (isFieldInvalid('minPrice')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
     </label>
 
     <label class="filter-field">
       <span class="filter-label">Cena maks.</span>
       <input
-        type="number"
-        min="0"
+        type="text"
+        inputmode="numeric"
         class="filter-control"
         formControlName="maxPrice"
         placeholder="4 000 000 zł"
+        [attr.aria-invalid]="isFieldInvalid('maxPrice') || null"
+        (blur)="formatNumericControl('maxPrice')"
       />
+      @if (isFieldInvalid('maxPrice')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
     </label>
   </div>
 
@@ -77,42 +87,60 @@
     <label class="filter-field">
       <span class="filter-label">Pow. min.</span>
       <input
-        type="number"
-        min="0"
+        type="text"
+        inputmode="decimal"
         class="filter-control"
         formControlName="minArea"
         placeholder="40 m²"
+        [attr.aria-invalid]="isFieldInvalid('minArea') || null"
+        (blur)="formatNumericControl('minArea')"
       />
+      @if (isFieldInvalid('minArea')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
     </label>
 
     <label class="filter-field">
       <span class="filter-label">Pow. maks.</span>
       <input
-        type="number"
-        min="0"
+        type="text"
+        inputmode="decimal"
         class="filter-control"
         formControlName="maxArea"
         placeholder="180 m²"
+        [attr.aria-invalid]="isFieldInvalid('maxArea') || null"
+        (blur)="formatNumericControl('maxArea')"
       />
+      @if (isFieldInvalid('maxArea')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
     </label>
   </div>
 
   <label class="filter-field">
     <span class="filter-label">Liczba pokoi</span>
-    <select class="filter-control" formControlName="minNumberOfRooms">
+    <mat-select
+      class="filter-control filter-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="minNumberOfRooms"
+    >
       @for (option of roomOptions(); track option.label) {
-        <option [ngValue]="option.value">{{ option.label }}</option>
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
       }
-    </select>
+    </mat-select>
   </label>
 
   <label class="filter-field">
     <span class="filter-label">Typ nieruchomości</span>
-    <select class="filter-control" formControlName="propertyType">
+    <mat-select
+      class="filter-control filter-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="propertyType"
+    >
       @for (option of propertyTypeOptions(); track option.value) {
-        <option [value]="option.value">{{ option.label }}</option>
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
       }
-    </select>
+    </mat-select>
   </label>
 
   <button mat-flat-button type="submit" class="cta-button cta-button-primary search-submit">

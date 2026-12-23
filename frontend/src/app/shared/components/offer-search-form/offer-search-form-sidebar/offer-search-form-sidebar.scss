@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host {
   display: block;
 }
@@ -106,10 +108,26 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-tertiary) 18%, transparent);
   }
 
+  &.ng-invalid.ng-touched {
+    border-color: var(--mat-sys-error);
+
+    &:focus-visible {
+      border-color: var(--mat-sys-error);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-error) 18%, transparent);
+    }
+  }
+
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
   }
+}
+
+.filter-error {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--mat-sys-error);
 }
 
 select.filter-control,
@@ -129,6 +147,32 @@ select.filter-control,
 
 input.filter-select {
   cursor: text;
+}
+
+.filter-mat-select {
+  @include mat.select-overrides(
+    (
+      enabled-trigger-text-color: var(--app-navy),
+      placeholder-text-color: color-mix(in srgb, var(--mat-sys-on-surface-variant) 60%, transparent),
+      enabled-arrow-color: var(--mat-sys-on-surface-variant),
+      focused-arrow-color: var(--mat-sys-tertiary),
+      trigger-text-font: inherit,
+      trigger-text-size: 0.875rem,
+      trigger-text-line-height: 1.4,
+      arrow-transform: none,
+    )
+  );
+
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.mat-mdc-select-open,
+  &:focus-within {
+    outline: none;
+    border-color: var(--mat-sys-tertiary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat-sys-tertiary) 18%, transparent);
+  }
 }
 
 input[type='number'].filter-control {
