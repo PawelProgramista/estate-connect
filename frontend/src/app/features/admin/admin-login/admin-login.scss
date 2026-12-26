@@ -1,0 +1,35 @@
+.admin-login-page {
+  display: flex;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 6rem) var(--app-page-padding);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1rem;
+  box-shadow: var(--app-shadow-card);
+}
+
+.admin-login-title {
+  font: var(--mat-sys-headline-small);
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.admin-login-error {
+  margin: 0 0 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.admin-login-submit {
+  width: 100%;
+}

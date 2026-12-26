@@ -1,1 +1,21 @@
-<p>admin works!</p>
+<section class="admin-page">
+  <header class="admin-page-header">
+    <div>
+      <h1 class="admin-page-title">Panel <span class="serif-accent">administratora</span></h1>
+      @if (currentUser(); as adminUser) {
+        <p class="admin-page-subtitle">Zalogowano jako {{ adminUser.username }}</p>
+      }
+    </div>
+
+    <button
+      mat-stroked-button
+      class="cta-button cta-button-secondary"
+      type="button"
+      (click)="onLogout()"
+      [disabled]="isLoggingOut()"
+    >
+      <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+      {{ isLoggingOut() ? 'Wylogowywanie...' : 'Wyloguj się' }}
+    </button>
+  </header>
+</section>
