@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 
 public record OfferFilterRequest(
         String city,
+        String district,
         PropertyType propertyType,
         @PositiveOrZero BigDecimal minPrice,
         @PositiveOrZero BigDecimal maxPrice,

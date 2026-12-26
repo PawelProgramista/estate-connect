@@ -31,6 +31,7 @@ export interface Offer {
 
 export interface OfferFilters {
   city?: string;
+  district?: string;
   propertyType?: PropertyType;
   minPrice?: number;
   maxPrice?: number;

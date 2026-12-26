@@ -79,6 +79,11 @@ export class OffersPage implements OnInit {
       filters.city = city;
     }
 
+    const district = params.get('district')?.trim();
+    if (district) {
+      filters.district = district;
+    }
+
     const rawPropertyType = params.get('propertyType')?.trim().toUpperCase();
     if (rawPropertyType && isPropertyType(rawPropertyType)) {
       filters.propertyType = rawPropertyType;

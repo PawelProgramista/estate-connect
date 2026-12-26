@@ -59,7 +59,7 @@ class OfferSpecificationsTest {
         when(cb.equal(statusPath, OfferStatus.ACTIVE)).thenReturn(statusPredicate);
         when(cb.and(statusPredicate)).thenReturn(combinedPredicate);
 
-        OfferFilterRequest filter = new OfferFilterRequest("   ", null, null, null, null, null, null);
+        OfferFilterRequest filter = new OfferFilterRequest("   ", "  ", null, null, null, null, null, null);
         Predicate result = OfferSpecifications.withFilter(filter).toPredicate(root, query, cb);
 
         assertThat(result).isSameAs(combinedPredicate);
@@ -80,7 +80,7 @@ class OfferSpecificationsTest {
         when(cb.equal(propertyTypePath, PropertyType.HOUSE)).thenReturn(propertyTypePredicate);
         when(cb.and(new Predicate[]{statusPredicate, propertyTypePredicate})).thenReturn(combinedPredicate);
 
-        OfferFilterRequest filter = new OfferFilterRequest(null, PropertyType.HOUSE, null, null, null, null, null);
+        OfferFilterRequest filter = new OfferFilterRequest(null, null, PropertyType.HOUSE, null, null, null, null, null);
         Predicate result = OfferSpecifications.withFilter(filter).toPredicate(root, query, cb);
 
         assertThat(result).isSameAs(combinedPredicate);
@@ -139,6 +139,7 @@ class OfferSpecificationsTest {
         OfferFilterRequest filter = new OfferFilterRequest(
                 "  GdaŃSK  ",
                 null,
+                null,
                 minPrice,
                 maxPrice,
                 minArea,
@@ -150,5 +151,38 @@ class OfferSpecificationsTest {
 
         assertThat(result).isSameAs(combinedPredicate);
         verify(cb).equal(lowerCityExpr, "gdańsk");
+    }
+
+    @Test
+    void shouldFilterByDistrictCaseInsensitivelyWhenProvided() {
+        Path<OfferStatus> statusPath = mock();
+        Path<String> districtPath = mock();
+        Expression<String> lowerDistrictExpr = mock();
+        Predicate statusPredicate = mock();
+        Predicate districtPredicate = mock();
+        Predicate combinedPredicate = mock();
+
+        when(root.<OfferStatus>get("status")).thenReturn(statusPath);
+        when(root.<String>get("district")).thenReturn(districtPath);
+        when(cb.equal(statusPath, OfferStatus.ACTIVE)).thenReturn(statusPredicate);
+        when(cb.lower(districtPath)).thenReturn(lowerDistrictExpr);
+        when(cb.equal(lowerDistrictExpr, "wrzeszcz")).thenReturn(districtPredicate);
+        when(cb.and(statusPredicate, districtPredicate)).thenReturn(combinedPredicate);
+
+        OfferFilterRequest filter = new OfferFilterRequest(
+                null,
+                "  Wrzeszcz  ",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+        );
+
+        Predicate result = OfferSpecifications.withFilter(filter).toPredicate(root, query, cb);
+
+        assertThat(result).isSameAs(combinedPredicate);
+        verify(cb).equal(lowerDistrictExpr, "wrzeszcz");
     }
 }

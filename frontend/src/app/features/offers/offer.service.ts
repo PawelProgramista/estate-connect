@@ -18,6 +18,11 @@ export class OfferService {
       params = params.set('city', city);
     }
 
+    const district = filters?.district?.trim();
+    if (district) {
+      params = params.set('district', district);
+    }
+
     if (filters?.propertyType) {
       params = params.set('propertyType', filters.propertyType);
     }

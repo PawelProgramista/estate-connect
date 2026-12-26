@@ -120,6 +120,7 @@ export class OfferSearchForm {
       this.searchForm.patchValue(
         {
           city: filters.city ?? '',
+          district: filters.district ?? '',
           propertyType: filters.propertyType ?? '',
           minPrice:
             filters.minPrice != null ? formatFormattedNumber(filters.minPrice, this.locale) : '',
