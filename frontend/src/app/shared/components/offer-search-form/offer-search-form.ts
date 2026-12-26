@@ -1,4 +1,4 @@
-import { Component, LOCALE_ID, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Params, Router } from '@angular/router';
@@ -10,12 +10,13 @@ import {
 } from '../../../features/offers/offer.model';
 import { OfferSearchFormCompact } from './offer-search-form-compact/offer-search-form-compact';
 import {
+  OfferSearchFormGroup,
   OfferSearchFormVariant,
   PriceRange,
   PriceRangeOption,
   PropertyTypeOption,
   RoomOption,
-  formatFormattedNumber,
+  formatNumericInput,
   parseFormattedNumber,
 } from './offer-search-form.model';
 import { OfferSearchFormSidebar } from './offer-search-form-sidebar/offer-search-form-sidebar';
@@ -41,7 +42,6 @@ function nonNegativeFormattedNumberValidator(): ValidatorFn {
 export class OfferSearchForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly locale = inject(LOCALE_ID);
 
   readonly variant = input<OfferSearchFormVariant>('sidebar');
   readonly initialFilters = input<OfferFilters | null>(null);
@@ -72,7 +72,7 @@ export class OfferSearchForm {
     { value: 4, label: '4+' },
   ];
 
-  protected readonly searchForm = this.formBuilder.nonNullable.group({
+  protected readonly searchForm: OfferSearchFormGroup = this.formBuilder.nonNullable.group({
     city: [''],
     district: [''],
     propertyType: ['' as PropertyType | ''],
@@ -122,14 +122,10 @@ export class OfferSearchForm {
           city: filters.city ?? '',
           district: filters.district ?? '',
           propertyType: filters.propertyType ?? '',
-          minPrice:
-            filters.minPrice != null ? formatFormattedNumber(filters.minPrice, this.locale) : '',
-          maxPrice:
-            filters.maxPrice != null ? formatFormattedNumber(filters.maxPrice, this.locale) : '',
-          minArea:
-            filters.minArea != null ? formatFormattedNumber(filters.minArea, this.locale) : '',
-          maxArea:
-            filters.maxArea != null ? formatFormattedNumber(filters.maxArea, this.locale) : '',
+          minPrice: filters.minPrice != null ? formatNumericInput(filters.minPrice) : '',
+          maxPrice: filters.maxPrice != null ? formatNumericInput(filters.maxPrice) : '',
+          minArea: filters.minArea != null ? formatNumericInput(filters.minArea) : '',
+          maxArea: filters.maxArea != null ? formatNumericInput(filters.maxArea) : '',
           minNumberOfRooms: filters.minNumberOfRooms ?? null,
         },
         { emitEvent: false },

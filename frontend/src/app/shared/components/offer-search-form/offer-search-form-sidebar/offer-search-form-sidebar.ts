@@ -1,13 +1,15 @@
-import { Component, LOCALE_ID, inject, input, output } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, input, output } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import {
+  NumericFilterField,
+  OfferSearchFormGroup,
   PropertyTypeOption,
   RoomOption,
-  formatFormattedNumber,
+  formatNumericInput,
   parseFormattedNumber,
 } from '../offer-search-form.model';
 
@@ -24,9 +26,7 @@ import {
   templateUrl: './offer-search-form-sidebar.html',
 })
 export class OfferSearchFormSidebar {
-  private readonly locale = inject(LOCALE_ID);
-
-  readonly form = input.required<FormGroup>();
+  readonly form = input.required<OfferSearchFormGroup>();
   readonly availableCities = input<readonly string[]>([]);
   readonly availableDistricts = input<readonly string[]>([]);
   readonly propertyTypeOptions = input.required<readonly PropertyTypeOption[]>();
@@ -35,14 +35,8 @@ export class OfferSearchFormSidebar {
   readonly submitSearch = output<void>();
   readonly resetSearch = output<void>();
 
-  protected formatNumericControl(
-    controlName: 'minPrice' | 'maxPrice' | 'minArea' | 'maxArea',
-  ): void {
-    const control = this.form().get(controlName);
-    if (!control) {
-      return;
-    }
-
+  protected formatNumericControl(controlName: NumericFilterField): void {
+    const control = this.form().controls[controlName];
     const raw = control.value;
     if (raw === null || raw === undefined || String(raw).trim() === '') {
       control.setValue('', { emitEvent: false });
@@ -54,11 +48,11 @@ export class OfferSearchFormSidebar {
       return;
     }
 
-    control.setValue(formatFormattedNumber(parsed, this.locale), { emitEvent: false });
+    control.setValue(formatNumericInput(parsed), { emitEvent: false });
   }
 
-  protected isFieldInvalid(controlName: 'minPrice' | 'maxPrice' | 'minArea' | 'maxArea'): boolean {
-    const control = this.form().get(controlName);
-    return !!control && control.invalid && control.touched;
+  protected isFieldInvalid(controlName: NumericFilterField): boolean {
+    const control = this.form().controls[controlName];
+    return control.invalid && control.touched;
   }
 }

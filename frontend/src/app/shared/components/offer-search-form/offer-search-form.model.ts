@@ -1,6 +1,23 @@
+import { FormControl, FormGroup } from '@angular/forms';
 import { PropertyType } from '../../../features/offers/offer.model';
 
 export type OfferSearchFormVariant = 'compact' | 'sidebar';
+
+export type NumericFilterField = 'minPrice' | 'maxPrice' | 'minArea' | 'maxArea';
+
+export interface OfferSearchFormControls {
+  city: FormControl<string>;
+  district: FormControl<string>;
+  propertyType: FormControl<PropertyType | ''>;
+  priceRange: FormControl<PriceRange | null>;
+  minPrice: FormControl<string | number | null>;
+  maxPrice: FormControl<string | number | null>;
+  minArea: FormControl<string | number | null>;
+  maxArea: FormControl<string | number | null>;
+  minNumberOfRooms: FormControl<number | null>;
+}
+
+export type OfferSearchFormGroup = FormGroup<OfferSearchFormControls>;
 
 export interface PropertyTypeOption {
   readonly value: PropertyType | '';
@@ -48,6 +65,6 @@ export function parseFormattedNumber(value: string | number | null): number | un
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 }
 
-export function formatFormattedNumber(value: number, locale = 'pl'): string {
+export function formatNumericInput(value: number, locale = 'pl'): string {
   return getNumberFormatter(locale).format(value);
 }

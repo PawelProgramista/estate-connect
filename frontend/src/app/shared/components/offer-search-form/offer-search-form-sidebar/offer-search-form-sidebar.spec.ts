@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormBuilder } from '@angular/forms';
+import { PropertyType } from '../../../../features/offers/offer.model';
+import { OfferSearchFormGroup, PriceRange } from '../offer-search-form.model';
 import { OfferSearchFormSidebar } from './offer-search-form-sidebar';
 
 describe('OfferSearchFormSidebar', () => {
@@ -12,15 +14,16 @@ describe('OfferSearchFormSidebar', () => {
     }).compileComponents();
 
     const fb = TestBed.inject(FormBuilder);
-    const form = fb.nonNullable.group({
+    const form: OfferSearchFormGroup = fb.nonNullable.group({
       city: [''],
       district: [''],
-      minPrice: [null as number | null],
-      maxPrice: [null as number | null],
-      minArea: [null as number | null],
-      maxArea: [null as number | null],
+      propertyType: ['' as PropertyType | ''],
+      priceRange: [null as PriceRange | null],
+      minPrice: ['' as string | number | null],
+      maxPrice: ['' as string | number | null],
+      minArea: ['' as string | number | null],
+      maxArea: ['' as string | number | null],
       minNumberOfRooms: [null as number | null],
-      propertyType: [''],
     });
 
     fixture = TestBed.createComponent(OfferSearchFormSidebar);

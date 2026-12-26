@@ -1,10 +1,15 @@
 import { Component, input, output } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelect, MatSelectModule } from '@angular/material/select';
-import { PriceRangeOption, PropertyTypeOption, RoomOption } from '../offer-search-form.model';
+import {
+  OfferSearchFormGroup,
+  PriceRangeOption,
+  PropertyTypeOption,
+  RoomOption,
+} from '../offer-search-form.model';
 
 @Component({
   imports: [
@@ -19,7 +24,7 @@ import { PriceRangeOption, PropertyTypeOption, RoomOption } from '../offer-searc
   templateUrl: './offer-search-form-compact.html',
 })
 export class OfferSearchFormCompact {
-  readonly form = input.required<FormGroup>();
+  readonly form = input.required<OfferSearchFormGroup>();
   readonly availableCities = input<readonly string[]>([]);
   readonly propertyTypeOptions = input.required<readonly PropertyTypeOption[]>();
   readonly priceRangeOptions = input.required<readonly PriceRangeOption[]>();
