@@ -167,7 +167,7 @@ class OfferSpecificationsTest {
         when(cb.equal(statusPath, OfferStatus.ACTIVE)).thenReturn(statusPredicate);
         when(cb.lower(districtPath)).thenReturn(lowerDistrictExpr);
         when(cb.equal(lowerDistrictExpr, "wrzeszcz")).thenReturn(districtPredicate);
-        when(cb.and(statusPredicate, districtPredicate)).thenReturn(combinedPredicate);
+        when(cb.and(new Predicate[]{statusPredicate, districtPredicate})).thenReturn(combinedPredicate);
 
         OfferFilterRequest filter = new OfferFilterRequest(
                 null,

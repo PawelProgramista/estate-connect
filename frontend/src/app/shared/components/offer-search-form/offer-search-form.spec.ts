@@ -1,6 +1,7 @@
-import { OverlayContainer } from '@angular/cdk/overlay';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { MatSelectHarness } from '@angular/material/select/testing';
 import { Router, provideRouter } from '@angular/router';
 import { OfferSearchForm } from './offer-search-form';
 
@@ -9,7 +10,6 @@ class DummyOffersPage {}
 
 describe('OfferSearchForm', () => {
   let router: Router;
-  let overlayContainer: OverlayContainer;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -18,7 +18,6 @@ describe('OfferSearchForm', () => {
     }).compileComponents();
 
     router = TestBed.inject(Router);
-    overlayContainer = TestBed.inject(OverlayContainer);
   });
 
   it('should submit selected compact form controls as /offers query params', async () => {
@@ -27,25 +26,17 @@ describe('OfferSearchForm', () => {
     fixture.componentRef.setInput('availableCities', ['Gdańsk', 'Gdynia']);
     fixture.detectChanges();
 
+    const loader = TestbedHarnessEnvironment.loader(fixture);
     const el: HTMLElement = fixture.nativeElement;
 
     const cityInput = el.querySelector<HTMLInputElement>('input[formControlName="city"]')!;
     cityInput.value = 'Gdynia';
     cityInput.dispatchEvent(new Event('input'));
 
-    const selectOptionByText = (controlName: string, optionText: string): void => {
-      el.querySelector<HTMLElement>(`mat-select[formControlName="${controlName}"]`)!.click();
-      fixture.detectChanges();
-      const option = Array.from(
-        overlayContainer.getContainerElement().querySelectorAll<HTMLElement>('mat-option'),
-      ).find((item) => item.textContent?.trim() === optionText)!;
-      option.click();
-      fixture.detectChanges();
-    };
-
-    selectOptionByText('propertyType', 'Dom');
-    selectOptionByText('priceRange', 'powyżej 1 200 000 zł');
-    selectOptionByText('minNumberOfRooms', '4+');
+    const selects = await loader.getAllHarnesses(MatSelectHarness);
+    await selects[0].clickOptions({ text: 'Dom' });
+    await selects[1].clickOptions({ text: 'powyżej 1 200 000 zł' });
+    await selects[2].clickOptions({ text: '4+' });
 
     el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();
