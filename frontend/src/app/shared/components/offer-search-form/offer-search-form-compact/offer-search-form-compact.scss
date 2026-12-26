@@ -40,6 +40,10 @@
     transition: opacity 160ms ease;
   }
 
+  &:has(+ .search-submit)::after {
+    display: none;
+  }
+
   &:hover {
     background: var(--mat-sys-surface-container-low);
 
@@ -110,7 +114,7 @@
       display: none;
     }
 
-    &:last-of-type {
+    &:has(+ .search-submit) {
       border-bottom: 0;
     }
   }
