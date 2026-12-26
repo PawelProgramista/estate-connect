@@ -109,6 +109,11 @@ describe('Offers Page', () => {
       OffersPage,
     );
 
+    const optionsReq = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    optionsReq.flush(mockOffers);
+
     const req = httpTesting.expectOne(
       (request) =>
         request.url === '/api/offers' &&

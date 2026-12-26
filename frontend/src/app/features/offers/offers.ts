@@ -27,6 +27,8 @@ export class OffersPage implements OnInit {
   protected readonly isLoading = signal(true);
   protected readonly hasError = signal(false);
 
+  private hasLoadedAllFilterOptions = false;
+
   ngOnInit(): void {
     this.route.queryParamMap
       .pipe(
@@ -35,6 +37,13 @@ export class OffersPage implements OnInit {
           this.activeFilters.set(filters);
           this.isLoading.set(true);
           this.hasError.set(false);
+
+          const hasActiveFilters = Object.keys(filters).length > 0;
+          if (!hasActiveFilters) {
+            this.hasLoadedAllFilterOptions = true;
+          } else if (!this.hasLoadedAllFilterOptions) {
+            this.loadAllFilterOptions();
+          }
 
           return this.offerService.getAllOffers(filters).pipe(
             catchError(() => {
@@ -51,6 +60,20 @@ export class OffersPage implements OnInit {
         this.offers.set(offers);
         this.updateFilterOptions(offers);
         this.isLoading.set(false);
+      });
+  }
+
+  private loadAllFilterOptions(): void {
+    this.hasLoadedAllFilterOptions = true;
+
+    this.offerService
+      .getAllOffers()
+      .pipe(
+        catchError(() => EMPTY),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((allOffers) => {
+        this.updateFilterOptions(allOffers);
       });
   }
 
