@@ -124,7 +124,6 @@
   color: var(--mat-sys-error);
 }
 
-select.filter-control,
 .filter-select {
   cursor: pointer;
   padding-right: 2.25rem;
@@ -145,16 +144,6 @@ input.filter-select {
   &.mat-mdc-select-open,
   &:focus-within {
     @include shared.focus-ring;
-  }
-}
-
-input[type='number'].filter-control {
-  appearance: textfield;
-
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    appearance: none;
-    margin: 0;
   }
 }
 
