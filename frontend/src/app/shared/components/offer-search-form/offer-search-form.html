@@ -1,7 +1,7 @@
 @if (variant() === 'compact') {
   <app-offer-search-form-compact
     [form]="searchForm"
-    [availableCities]="availableCities()"
+    [availableCities]="filteredCities()"
     [propertyTypeOptions]="propertyTypeOptions"
     [priceRangeOptions]="priceRangeOptions"
     [roomOptions]="roomOptions"

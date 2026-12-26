@@ -1,3 +1,4 @@
+import { OverlayContainer } from '@angular/cdk/overlay';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
@@ -8,6 +9,7 @@ class DummyOffersPage {}
 
 describe('OfferSearchForm', () => {
   let router: Router;
+  let overlayContainer: OverlayContainer;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -16,6 +18,7 @@ describe('OfferSearchForm', () => {
     }).compileComponents();
 
     router = TestBed.inject(Router);
+    overlayContainer = TestBed.inject(OverlayContainer);
   });
 
   it('should submit selected compact form controls as /offers query params', async () => {
@@ -30,25 +33,19 @@ describe('OfferSearchForm', () => {
     cityInput.value = 'Gdynia';
     cityInput.dispatchEvent(new Event('input'));
 
-    const typeSelect = el.querySelector<HTMLSelectElement>('select[formControlName="propertyType"]')!;
-    typeSelect.value = 'HOUSE';
-    typeSelect.dispatchEvent(new Event('change'));
+    const selectOptionByText = (controlName: string, optionText: string): void => {
+      el.querySelector<HTMLElement>(`mat-select[formControlName="${controlName}"]`)!.click();
+      fixture.detectChanges();
+      const option = Array.from(
+        overlayContainer.getContainerElement().querySelectorAll<HTMLElement>('mat-option'),
+      ).find((item) => item.textContent?.trim() === optionText)!;
+      option.click();
+      fixture.detectChanges();
+    };
 
-    const priceSelect = el.querySelector<HTMLSelectElement>('select[formControlName="priceRange"]')!;
-    const priceOption = Array.from(priceSelect.options).find(
-      (option) => option.textContent?.trim() === 'powyżej 1 200 000 zł',
-    )!;
-    priceSelect.value = priceOption.value;
-    priceSelect.dispatchEvent(new Event('change'));
-
-    const roomsSelect = el.querySelector<HTMLSelectElement>(
-      'select[formControlName="minNumberOfRooms"]',
-    )!;
-    const room4Option = Array.from(roomsSelect.options).find(
-      (option) => option.textContent?.trim() === '4+',
-    )!;
-    roomsSelect.value = room4Option.value;
-    roomsSelect.dispatchEvent(new Event('change'));
+    selectOptionByText('propertyType', 'Dom');
+    selectOptionByText('priceRange', 'powyżej 1 200 000 zł');
+    selectOptionByText('minNumberOfRooms', '4+');
 
     el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();

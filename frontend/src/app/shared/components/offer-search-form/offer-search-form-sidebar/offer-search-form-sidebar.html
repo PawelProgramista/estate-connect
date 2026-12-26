@@ -123,6 +123,7 @@
       class="filter-control filter-mat-select"
       panelClass="filter-select-panel"
       formControlName="minNumberOfRooms"
+      placeholder="Dowolna"
     >
       @for (option of roomOptions(); track option.label) {
         <mat-option [value]="option.value">{{ option.label }}</mat-option>

@@ -11,41 +11,66 @@
       class="search-control"
       formControlName="city"
       placeholder="Wszystkie miasta"
-      list="offer-search-city-options"
+      [matAutocomplete]="compactCityAuto"
     />
-    <datalist id="offer-search-city-options">
-      @for (city of availableCities(); track city) {
-        <option [value]="city"></option>
-      }
-    </datalist>
   </label>
+  <mat-autocomplete
+    #compactCityAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (city of availableCities(); track city) {
+      <mat-option [value]="city">{{ city }}</mat-option>
+    }
+  </mat-autocomplete>
 
-  <label class="search-field">
+  <div class="search-field search-field-select" (click)="openSelect(propertyTypeSelect, $event)">
     <span class="search-field-label">Rodzaj nieruchomości</span>
-    <select class="search-control search-select" formControlName="propertyType">
+    <mat-select
+      #propertyTypeSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="propertyType"
+      placeholder="Wszystkie"
+      aria-label="Rodzaj nieruchomości"
+    >
       @for (option of propertyTypeOptions(); track option.value) {
-        <option [value]="option.value">{{ option.label }}</option>
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
       }
-    </select>
-  </label>
+    </mat-select>
+  </div>
 
-  <label class="search-field">
+  <div class="search-field search-field-select" (click)="openSelect(priceRangeSelect, $event)">
     <span class="search-field-label">Zakres cenowy</span>
-    <select class="search-control search-select" formControlName="priceRange">
+    <mat-select
+      #priceRangeSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="priceRange"
+      placeholder="Dowolny"
+      aria-label="Zakres cenowy"
+    >
       @for (option of priceRangeOptions(); track option.label) {
-        <option [ngValue]="option.range">{{ option.label }}</option>
+        <mat-option [value]="option.range">{{ option.label }}</mat-option>
       }
-    </select>
-  </label>
+    </mat-select>
+  </div>
 
-  <label class="search-field">
+  <div class="search-field search-field-select" (click)="openSelect(roomsSelect, $event)">
     <span class="search-field-label">Liczba pokoi</span>
-    <select class="search-control search-select" formControlName="minNumberOfRooms">
+    <mat-select
+      #roomsSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="minNumberOfRooms"
+      placeholder="Dowolna"
+      aria-label="Liczba pokoi"
+    >
       @for (option of roomOptions(); track option.label) {
-        <option [ngValue]="option.value">{{ option.label }}</option>
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
       }
-    </select>
-  </label>
+    </mat-select>
+  </div>
 
   <button mat-flat-button type="submit" class="cta-button cta-button-primary search-submit">
     <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search</mat-icon>
