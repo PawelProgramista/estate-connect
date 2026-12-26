@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Params, Router } from '@angular/router';
 import {
@@ -111,17 +111,30 @@ export class OfferSearchForm {
   });
 
   constructor() {
+    this.searchForm.controls.priceRange.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe((range) => {
+        this.searchForm.patchValue(
+          {
+            minPrice: range?.minPrice != null ? formatNumericInput(range.minPrice) : '',
+            maxPrice: range?.maxPrice != null ? formatNumericInput(range.maxPrice) : '',
+          },
+          { emitEvent: false },
+        );
+      });
+
     effect(() => {
       const filters = this.initialFilters();
       if (!filters) {
         return;
       }
 
+      const matchedPriceRange = this.findMatchingPriceRange(filters.minPrice, filters.maxPrice);
+
       this.searchForm.patchValue(
         {
-          city: filters.city ?? '',
-          district: filters.district ?? '',
           propertyType: filters.propertyType ?? '',
+          priceRange: matchedPriceRange,
           minPrice: filters.minPrice != null ? formatNumericInput(filters.minPrice) : '',
           maxPrice: filters.maxPrice != null ? formatNumericInput(filters.maxPrice) : '',
           minArea: filters.minArea != null ? formatNumericInput(filters.minArea) : '',
@@ -130,26 +143,33 @@ export class OfferSearchForm {
         },
         { emitEvent: false },
       );
+      this.searchForm.controls.city.setValue(filters.city ?? '');
+      this.searchForm.controls.district.setValue(filters.district ?? '');
     });
   }
 
+  private findMatchingPriceRange(minPrice?: number, maxPrice?: number): PriceRange | null {
+    if (minPrice === undefined && maxPrice === undefined) {
+      return null;
+    }
+    return (
+      this.priceRangeOptions.find(
+        (option) =>
+          option.range !== null &&
+          option.range.minPrice === minPrice &&
+          option.range.maxPrice === maxPrice,
+      )?.range ?? null
+    );
+  }
+
   protected onSearch(): void {
-    if (this.variant() === 'sidebar' && this.searchForm.invalid) {
+    if (this.searchForm.invalid) {
       this.searchForm.markAllAsTouched();
       return;
     }
 
-    const {
-      city,
-      district,
-      propertyType,
-      priceRange,
-      minPrice,
-      maxPrice,
-      minArea,
-      maxArea,
-      minNumberOfRooms,
-    } = this.searchForm.getRawValue();
+    const { city, district, propertyType, minPrice, maxPrice, minArea, maxArea, minNumberOfRooms } =
+      this.searchForm.getRawValue();
     const queryParams: Params = {};
 
     const trimmedCity = city.trim();
@@ -166,17 +186,14 @@ export class OfferSearchForm {
       queryParams['propertyType'] = propertyType;
     }
 
-    const effectiveMinPrice =
-      this.variant() === 'compact' ? priceRange?.minPrice : parseFormattedNumber(minPrice);
-    const effectiveMaxPrice =
-      this.variant() === 'compact' ? priceRange?.maxPrice : parseFormattedNumber(maxPrice);
-
-    if (effectiveMinPrice !== undefined) {
-      queryParams['minPrice'] = effectiveMinPrice;
+    const parsedMinPrice = parseFormattedNumber(minPrice);
+    if (parsedMinPrice !== undefined) {
+      queryParams['minPrice'] = parsedMinPrice;
     }
 
-    if (effectiveMaxPrice !== undefined) {
-      queryParams['maxPrice'] = effectiveMaxPrice;
+    const parsedMaxPrice = parseFormattedNumber(maxPrice);
+    if (parsedMaxPrice !== undefined) {
+      queryParams['maxPrice'] = parsedMaxPrice;
     }
 
     const parsedMinArea = parseFormattedNumber(minArea);
@@ -198,8 +215,6 @@ export class OfferSearchForm {
 
   protected onReset(): void {
     this.searchForm.reset();
-    if (this.variant() === 'sidebar') {
-      void this.router.navigate(['/offers']);
-    }
+    void this.router.navigate(['/offers']);
   }
 }
