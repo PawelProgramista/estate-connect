@@ -105,17 +105,25 @@ describe('Offers Page', () => {
   it('should forward query parameters including propertyType from URL to GET /api/offers', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(
-      '/offers?city=Gda%C5%84sk&propertyType=APARTMENT&minPrice=500000&maxPrice=800000&minNumberOfRooms=3',
+      '/offers?city=Gda%C5%84sk&district=Wrzeszcz&propertyType=APARTMENT&minPrice=500000&maxPrice=800000&minArea=40&maxArea=100&minNumberOfRooms=3',
       OffersPage,
     );
+
+    const optionsReq = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    optionsReq.flush(mockOffers);
 
     const req = httpTesting.expectOne(
       (request) =>
         request.url === '/api/offers' &&
         request.params.get('city') === 'Gdańsk' &&
+        request.params.get('district') === 'Wrzeszcz' &&
         request.params.get('propertyType') === 'APARTMENT' &&
         request.params.get('minPrice') === '500000' &&
         request.params.get('maxPrice') === '800000' &&
+        request.params.get('minArea') === '40' &&
+        request.params.get('maxArea') === '100' &&
         request.params.get('minNumberOfRooms') === '3',
     );
     expect(req.request.method).toBe('GET');
@@ -124,5 +132,6 @@ describe('Offers Page', () => {
 
     const pageEl: HTMLElement = harness.routeNativeElement!;
     expect(pageEl.querySelectorAll('app-offer-card').length).toBe(1);
+    expect(pageEl.querySelector('app-offer-search-form')).toBeTruthy();
   });
 });

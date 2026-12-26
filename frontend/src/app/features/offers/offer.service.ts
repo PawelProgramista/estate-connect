@@ -18,6 +18,11 @@ export class OfferService {
       params = params.set('city', city);
     }
 
+    const district = filters?.district?.trim();
+    if (district) {
+      params = params.set('district', district);
+    }
+
     if (filters?.propertyType) {
       params = params.set('propertyType', filters.propertyType);
     }
@@ -28,6 +33,14 @@ export class OfferService {
 
     if (filters?.maxPrice !== undefined && Number.isFinite(filters.maxPrice)) {
       params = params.set('maxPrice', String(filters.maxPrice));
+    }
+
+    if (filters?.minArea !== undefined && Number.isFinite(filters.minArea)) {
+      params = params.set('minArea', String(filters.minArea));
+    }
+
+    if (filters?.maxArea !== undefined && Number.isFinite(filters.maxArea)) {
+      params = params.set('maxArea', String(filters.maxArea));
     }
 
     if (

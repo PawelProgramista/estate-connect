@@ -1,0 +1,79 @@
+<form
+  class="search-panel"
+  [formGroup]="form()"
+  (ngSubmit)="submitSearch.emit()"
+  aria-label="Wyszukiwarka nieruchomości"
+>
+  <label class="search-field">
+    <span class="search-field-label">Lokalizacja</span>
+    <input
+      type="text"
+      class="search-control"
+      formControlName="city"
+      placeholder="Wszystkie miasta"
+      [matAutocomplete]="compactCityAuto"
+    />
+  </label>
+  <mat-autocomplete
+    #compactCityAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (city of availableCities(); track city) {
+      <mat-option [value]="city">{{ city }}</mat-option>
+    }
+  </mat-autocomplete>
+
+  <div class="search-field search-field-select" (click)="openSelect(propertyTypeSelect, $event)">
+    <span class="search-field-label">Rodzaj nieruchomości</span>
+    <mat-select
+      #propertyTypeSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="propertyType"
+      placeholder="Wszystkie"
+      aria-label="Rodzaj nieruchomości"
+    >
+      @for (option of propertyTypeOptions(); track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </div>
+
+  <div class="search-field search-field-select" (click)="openSelect(priceRangeSelect, $event)">
+    <span class="search-field-label">Zakres cenowy</span>
+    <mat-select
+      #priceRangeSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="priceRange"
+      placeholder="Dowolny"
+      aria-label="Zakres cenowy"
+    >
+      @for (option of priceRangeOptions(); track option.label) {
+        <mat-option [value]="option.range">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </div>
+
+  <div class="search-field search-field-select" (click)="openSelect(roomsSelect, $event)">
+    <span class="search-field-label">Liczba pokoi</span>
+    <mat-select
+      #roomsSelect
+      class="search-control search-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="minNumberOfRooms"
+      placeholder="Dowolna"
+      aria-label="Liczba pokoi"
+    >
+      @for (option of roomOptions(); track option.label) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </div>
+
+  <button mat-flat-button type="submit" class="cta-button cta-button-primary search-submit">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search</mat-icon>
+    <span>Szukaj</span>
+  </button>
+</form>

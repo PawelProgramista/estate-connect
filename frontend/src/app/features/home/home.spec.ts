@@ -1,9 +1,11 @@
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { registerLocaleData } from '@angular/common';
 import localePolish from '@angular/common/locales/pl';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatSelectHarness } from '@angular/material/select/testing';
 import { Router, provideRouter } from '@angular/router';
 import { Offer } from '../offers/offer.model';
 import { HomePage } from './home';
@@ -145,31 +147,17 @@ describe('HomePage', () => {
     httpTesting.expectOne('/api/offers').flush(mockOffers);
     fixture.detectChanges();
 
+    const loader = TestbedHarnessEnvironment.loader(fixture);
     const el: HTMLElement = fixture.nativeElement;
 
     const cityInput = el.querySelector<HTMLInputElement>('input[formControlName="city"]')!;
     cityInput.value = 'Gdańsk';
     cityInput.dispatchEvent(new Event('input'));
 
-    const typeSelect = el.querySelector<HTMLSelectElement>('select[formControlName="propertyType"]')!;
-    typeSelect.value = 'APARTMENT';
-    typeSelect.dispatchEvent(new Event('change'));
-
-    const priceSelect = el.querySelector<HTMLSelectElement>('select[formControlName="priceRange"]')!;
-    const priceOption = Array.from(priceSelect.options).find(
-      (option) => option.textContent?.trim() === '500 000 – 800 000 zł',
-    )!;
-    priceSelect.value = priceOption.value;
-    priceSelect.dispatchEvent(new Event('change'));
-
-    const roomsSelect = el.querySelector<HTMLSelectElement>(
-      'select[formControlName="minNumberOfRooms"]',
-    )!;
-    const room3Option = Array.from(roomsSelect.options).find(
-      (option) => option.textContent?.trim() === '3+',
-    )!;
-    roomsSelect.value = room3Option.value;
-    roomsSelect.dispatchEvent(new Event('change'));
+    const selects = await loader.getAllHarnesses(MatSelectHarness);
+    await selects[0].clickOptions({ text: 'Mieszkanie' });
+    await selects[1].clickOptions({ text: '500 000 – 800 000 zł' });
+    await selects[2].clickOptions({ text: '3+' });
 
     el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();

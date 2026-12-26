@@ -1,0 +1,20 @@
+@if (variant() === 'compact') {
+  <app-offer-search-form-compact
+    [form]="searchForm"
+    [availableCities]="filteredCities()"
+    [propertyTypeOptions]="propertyTypeOptions"
+    [priceRangeOptions]="priceRangeOptions"
+    [roomOptions]="roomOptions"
+    (submitSearch)="onSearch()"
+  />
+} @else {
+  <app-offer-search-form-sidebar
+    [form]="searchForm"
+    [availableCities]="filteredCities()"
+    [availableDistricts]="filteredDistricts()"
+    [propertyTypeOptions]="propertyTypeOptions"
+    [roomOptions]="roomOptions"
+    (submitSearch)="onSearch()"
+    (resetSearch)="onReset()"
+  />
+}
