@@ -68,6 +68,16 @@ describe('OfferCard', () => {
     expect(cardEl.textContent).toContain('3 pok.');
   });
 
+  it('should render only city when district is null', () => {
+    const fixture = TestBed.createComponent(OfferCard);
+    fixture.componentRef.setInput('offer', { ...mockOffer, district: null });
+    fixture.detectChanges();
+
+    const cardEl: HTMLElement = fixture.nativeElement;
+    const locationText = cardEl.querySelector('.offer-location span')?.textContent?.trim();
+    expect(locationText).toBe('Gdańsk');
+  });
+
   it('should navigate to /offers/:id when clicking the card', async () => {
     const fixture = TestBed.createComponent(OfferCard);
     fixture.componentRef.setInput('offer', mockOffer);

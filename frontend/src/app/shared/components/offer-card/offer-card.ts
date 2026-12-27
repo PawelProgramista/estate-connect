@@ -6,8 +6,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
 import {
   Offer,
-  PROPERTY_TYPE_LABELS,
   calculatePricePerSqm,
+  formatOfferAddress,
+  formatOfferId,
+  getPropertyTypeLabel,
 } from '../../../features/offers/offer.model';
 
 @Component({
@@ -21,8 +23,14 @@ export class OfferCard {
 
   readonly offer = input.required<Offer>();
 
-  protected readonly propertyTypeLabel = computed(
-    () => PROPERTY_TYPE_LABELS[this.offer().propertyType] ?? 'Oferta',
+  protected readonly formattedId = computed(() => formatOfferId(this.offer().id));
+
+  protected readonly propertyTypeLabel = computed(() =>
+    getPropertyTypeLabel(this.offer().propertyType),
+  );
+
+  protected readonly locationLabel = computed(() =>
+    formatOfferAddress(this.offer().city, this.offer().district),
   );
 
   protected readonly pricePerSqm = computed(() => {

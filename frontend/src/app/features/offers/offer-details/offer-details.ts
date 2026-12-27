@@ -1,12 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EMPTY, Subject, catchError, combineLatest, startWith, switchMap } from 'rxjs';
-import { Offer } from '../offer.model';
+import { Offer, formatOfferId } from '../offer.model';
 import { OfferService } from '../offer.service';
 import { OfferDetailsContent } from './components/offer-details-content/offer-details-content';
 import { OfferDetailsLocation } from './components/offer-details-location/offer-details-location';
@@ -37,6 +37,10 @@ export class OfferDetailsPage implements OnInit {
   private readonly retryTrigger = new Subject<void>();
 
   protected readonly offer = signal<Offer | null>(null);
+  protected readonly formattedId = computed(() => {
+    const currentOffer = this.offer();
+    return currentOffer ? formatOfferId(currentOffer.id) : '';
+  });
   protected readonly isLoading = signal(true);
   protected readonly errorKind = signal<OfferDetailsErrorKind | null>(null);
 

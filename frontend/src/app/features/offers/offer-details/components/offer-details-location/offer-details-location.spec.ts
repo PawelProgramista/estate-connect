@@ -37,4 +37,16 @@ describe('OfferDetailsLocation', () => {
     expect(el.querySelector('.location-pin')).toBeTruthy();
     expect(el.querySelector('.location-badge')).toBeTruthy();
   });
+
+  it('should render only city when district is null', () => {
+    const fixture = TestBed.createComponent(OfferDetailsLocation);
+    fixture.componentRef.setInput('offer', { ...mockOffer, district: null });
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('.location-badge-title')?.textContent?.trim()).toBe('Gdańsk');
+    expect(el.querySelector('.location-subtitle')?.textContent?.trim()).toBe(
+      'Gdańsk — al. Grunwaldzka 10',
+    );
+  });
 });

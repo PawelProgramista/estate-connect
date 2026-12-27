@@ -1,7 +1,13 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { Offer, PROPERTY_TYPE_LABELS, calculatePricePerSqm } from '../../../offer.model';
+import {
+  Offer,
+  calculatePricePerSqm,
+  formatOfferAddress,
+  formatOfferId,
+  getPropertyTypeLabel,
+} from '../../../offer.model';
 
 @Component({
   selector: 'app-offer-details-content',
@@ -12,8 +18,10 @@ import { Offer, PROPERTY_TYPE_LABELS, calculatePricePerSqm } from '../../../offe
 export class OfferDetailsContent {
   readonly offer = input.required<Offer>();
 
-  protected readonly propertyTypeLabel = computed(
-    () => PROPERTY_TYPE_LABELS[this.offer().propertyType] ?? 'Oferta',
+  protected readonly formattedId = computed(() => formatOfferId(this.offer().id));
+
+  protected readonly propertyTypeLabel = computed(() =>
+    getPropertyTypeLabel(this.offer().propertyType),
   );
 
   protected readonly pricePerSqm = computed(() => {
@@ -22,9 +30,8 @@ export class OfferDetailsContent {
   });
 
   protected readonly fullAddress = computed(() =>
-    [this.offer().city, this.offer().district, this.offer().street]
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0)
-      .join(', '),
+    formatOfferAddress(this.offer().city, this.offer().district, this.offer().street),
   );
+
+  protected readonly description = computed(() => this.offer().description?.trim() || null);
 }

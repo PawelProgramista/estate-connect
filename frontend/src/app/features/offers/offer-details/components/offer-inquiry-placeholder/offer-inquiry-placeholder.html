@@ -5,7 +5,7 @@
     </div>
     <div class="inquiry-meta">
       <p class="inquiry-eyebrow">Zapytanie o ofertę</p>
-      <h2 class="inquiry-title">Oferta N-{{ offerId() }}</h2>
+      <h2 class="inquiry-title">Oferta {{ formattedId() }}</h2>
       <p class="inquiry-subtitle">Estate Connect</p>
     </div>
   </div>
@@ -22,7 +22,7 @@
     <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">mail</mat-icon>
     <strong class="inquiry-slot-title">Formularz zapytania w przygotowaniu</strong>
     <p class="inquiry-slot-text">
-      W tym miejscu pojawi się formularz zapytania o ofertę N-{{ offerId() }}.
+      W tym miejscu pojawi się formularz zapytania o ofertę {{ formattedId() }}.
     </p>
   </div>
 </mat-card>

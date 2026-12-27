@@ -47,4 +47,29 @@ describe('OfferDetailsContent', () => {
     expect(normalizedText).toContain('Kawalerka');
     expect(normalizedText).toContain('Jasne wnętrze po generalnym remoncie.');
   });
+
+  it('should format address without district when district is null', () => {
+    const fixture = TestBed.createComponent(OfferDetailsContent);
+    fixture.componentRef.setInput('offer', { ...mockOffer, district: null });
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+    const addressText = el.querySelector('.offer-address span')?.textContent?.trim();
+    expect(addressText).toBe('Gdynia, ul. Świętojańska 18');
+  });
+
+  it('should hide description section when description is null or blank', () => {
+    const fixture = TestBed.createComponent(OfferDetailsContent);
+    fixture.componentRef.setInput('offer', { ...mockOffer, description: null });
+    fixture.detectChanges();
+
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('.description-section')).toBeNull();
+    expect(el.textContent).not.toContain('O nieruchomości');
+
+    fixture.componentRef.setInput('offer', { ...mockOffer, description: '   ' });
+    fixture.detectChanges();
+
+    expect(el.querySelector('.description-section')).toBeNull();
+  });
 });

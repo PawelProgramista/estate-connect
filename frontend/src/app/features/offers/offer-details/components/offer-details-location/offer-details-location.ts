@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { Offer } from '../../../offer.model';
+import { Offer, formatOfferAddress } from '../../../offer.model';
 
 @Component({
   selector: 'app-offer-details-location',
@@ -13,9 +13,6 @@ export class OfferDetailsLocation {
   readonly offer = input.required<Offer>();
 
   protected readonly cityDistrict = computed(() =>
-    [this.offer().city, this.offer().district]
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0)
-      .join(', '),
+    formatOfferAddress(this.offer().city, this.offer().district),
   );
 }

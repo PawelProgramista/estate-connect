@@ -9,13 +9,13 @@
     }
 
     <span class="offer-badge">{{ propertyTypeLabel() }}</span>
-    <span class="offer-id">ID: N-{{ offer().id }}</span>
+    <span class="offer-id">ID: {{ formattedId() }}</span>
   </div>
 
   <div class="offer-body">
     <mat-card-subtitle class="offer-location">
       <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">location_on</mat-icon>
-      <span>{{ offer().city }}, {{ offer().district }}</span>
+      <span>{{ locationLabel() }}</span>
     </mat-card-subtitle>
 
     <mat-card-title class="offer-title">{{ offer().title }}</mat-card-title>

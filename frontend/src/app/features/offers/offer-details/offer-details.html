@@ -5,7 +5,7 @@
     <a routerLink="/offers">Oferty</a>
     @if (offer(); as currentOffer) {
       <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <span class="breadcrumb-current" aria-current="page">N-{{ currentOffer.id }}</span>
+      <span class="breadcrumb-current" aria-current="page">{{ formattedId() }}</span>
     }
   </nav>
 
