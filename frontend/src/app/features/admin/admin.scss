@@ -1,0 +1,23 @@
+.admin-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--app-page-padding);
+}
+
+.admin-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.admin-page-title {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+}
+
+.admin-page-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
