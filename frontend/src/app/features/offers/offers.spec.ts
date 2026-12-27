@@ -134,4 +134,66 @@ describe('Offers Page', () => {
     expect(pageEl.querySelectorAll('app-offer-card').length).toBe(1);
     expect(pageEl.querySelector('app-offer-search-form')).toBeTruthy();
   });
+
+  it('should retry loading all filter options after a network error on filtered navigation', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/offers?city=Gda%C5%84sk', OffersPage);
+
+    const firstOptionsRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    firstOptionsRequest.flush('Server error', {
+      status: 500,
+      statusText: 'Internal Server Error',
+    });
+
+    const firstFilteredRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.get('city') === 'Gdańsk',
+    );
+    firstFilteredRequest.flush([mockOffers[0]]);
+
+    await harness.navigateByUrl('/offers?city=Gdynia', OffersPage);
+
+    const retryOptionsRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    retryOptionsRequest.flush(mockOffers);
+
+    const secondFilteredRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.get('city') === 'Gdynia',
+    );
+    secondFilteredRequest.flush([mockOffers[1]]);
+
+    await harness.navigateByUrl('/offers?city=Gda%C5%84sk', OffersPage);
+
+    const thirdFilteredRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.get('city') === 'Gdańsk',
+    );
+    thirdFilteredRequest.flush([mockOffers[0]]);
+  });
+
+  it('should retry loading all filter options when initial unfiltered load fails', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/offers', OffersPage);
+
+    const initialRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    initialRequest.flush('Server error', {
+      status: 500,
+      statusText: 'Internal Server Error',
+    });
+
+    await harness.navigateByUrl('/offers?city=Gda%C5%84sk', OffersPage);
+
+    const retryOptionsRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.keys().length === 0,
+    );
+    retryOptionsRequest.flush(mockOffers);
+
+    const filteredRequest = httpTesting.expectOne(
+      (request) => request.url === '/api/offers' && request.params.get('city') === 'Gdańsk',
+    );
+    filteredRequest.flush([mockOffers[0]]);
+  });
 });

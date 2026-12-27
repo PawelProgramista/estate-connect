@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { EMPTY, catchError, map, switchMap } from 'rxjs';
+import { EMPTY, catchError, map, switchMap, tap } from 'rxjs';
 import { OfferCard } from '../../shared/components/offer-card/offer-card';
 import { OfferSearchForm } from '../../shared/components/offer-search-form/offer-search-form';
 import { Offer, OfferFilters, isPropertyType } from './offer.model';
@@ -27,7 +27,7 @@ export class OffersPage implements OnInit {
   protected readonly isLoading = signal(true);
   protected readonly hasError = signal(false);
 
-  private hasLoadedAllFilterOptions = false;
+  private filterOptionsState: 'idle' | 'loading' | 'loaded' = 'idle';
 
   ngOnInit(): void {
     this.route.queryParamMap
@@ -39,13 +39,16 @@ export class OffersPage implements OnInit {
           this.hasError.set(false);
 
           const hasActiveFilters = Object.keys(filters).length > 0;
-          if (!hasActiveFilters) {
-            this.hasLoadedAllFilterOptions = true;
-          } else if (!this.hasLoadedAllFilterOptions) {
+          if (hasActiveFilters && this.filterOptionsState === 'idle') {
             this.loadAllFilterOptions();
           }
 
           return this.offerService.getAllOffers(filters).pipe(
+            tap(() => {
+              if (!hasActiveFilters) {
+                this.filterOptionsState = 'loaded';
+              }
+            }),
             catchError(() => {
               this.offers.set([]);
               this.hasError.set(true);
@@ -64,15 +67,19 @@ export class OffersPage implements OnInit {
   }
 
   private loadAllFilterOptions(): void {
-    this.hasLoadedAllFilterOptions = true;
+    this.filterOptionsState = 'loading';
 
     this.offerService
       .getAllOffers()
       .pipe(
-        catchError(() => EMPTY),
+        catchError(() => {
+          this.filterOptionsState = 'idle';
+          return EMPTY;
+        }),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((allOffers) => {
+        this.filterOptionsState = 'loaded';
         this.updateFilterOptions(allOffers);
       });
   }
