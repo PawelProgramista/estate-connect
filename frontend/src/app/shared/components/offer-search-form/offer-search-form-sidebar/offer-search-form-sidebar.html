@@ -1,0 +1,151 @@
+<form
+  class="search-panel"
+  [formGroup]="form()"
+  (ngSubmit)="submitSearch.emit()"
+  aria-label="Filtry ofert"
+>
+  <div class="form-header">
+    <h3 class="form-title">Filtry</h3>
+    <button type="button" class="clear-button" (click)="resetSearch.emit()">Wyczyść</button>
+  </div>
+
+  <label class="filter-field">
+    <span class="filter-label">Miasto</span>
+    <input
+      type="text"
+      class="filter-control filter-select"
+      formControlName="city"
+      placeholder="Wszystkie"
+      [matAutocomplete]="cityAuto"
+    />
+  </label>
+  <mat-autocomplete
+    #cityAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (city of availableCities(); track city) {
+      <mat-option [value]="city">{{ city }}</mat-option>
+    }
+  </mat-autocomplete>
+
+  <label class="filter-field">
+    <span class="filter-label">Dzielnica</span>
+    <input
+      type="text"
+      class="filter-control filter-select"
+      formControlName="district"
+      placeholder="Wszystkie"
+      [matAutocomplete]="districtAuto"
+    />
+  </label>
+  <mat-autocomplete
+    #districtAuto="matAutocomplete"
+    autoActiveFirstOption
+    class="filter-autocomplete-panel"
+  >
+    @for (district of availableDistricts(); track district) {
+      <mat-option [value]="district">{{ district }}</mat-option>
+    }
+  </mat-autocomplete>
+
+  <div class="filter-row">
+    <label class="filter-field">
+      <span class="filter-label">Cena min.</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        class="filter-control"
+        formControlName="minPrice"
+        placeholder="500 000 zł"
+        [attr.aria-invalid]="isFieldInvalid('minPrice') || null"
+        (blur)="formatNumericControl('minPrice')"
+      />
+      @if (isFieldInvalid('minPrice')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
+    </label>
+
+    <label class="filter-field">
+      <span class="filter-label">Cena maks.</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        class="filter-control"
+        formControlName="maxPrice"
+        placeholder="4 000 000 zł"
+        [attr.aria-invalid]="isFieldInvalid('maxPrice') || null"
+        (blur)="formatNumericControl('maxPrice')"
+      />
+      @if (isFieldInvalid('maxPrice')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
+    </label>
+  </div>
+
+  <div class="filter-row">
+    <label class="filter-field">
+      <span class="filter-label">Pow. min.</span>
+      <input
+        type="text"
+        inputmode="decimal"
+        class="filter-control"
+        formControlName="minArea"
+        placeholder="40 m²"
+        [attr.aria-invalid]="isFieldInvalid('minArea') || null"
+        (blur)="formatNumericControl('minArea')"
+      />
+      @if (isFieldInvalid('minArea')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
+    </label>
+
+    <label class="filter-field">
+      <span class="filter-label">Pow. maks.</span>
+      <input
+        type="text"
+        inputmode="decimal"
+        class="filter-control"
+        formControlName="maxArea"
+        placeholder="180 m²"
+        [attr.aria-invalid]="isFieldInvalid('maxArea') || null"
+        (blur)="formatNumericControl('maxArea')"
+      />
+      @if (isFieldInvalid('maxArea')) {
+        <span class="filter-error" role="alert">Wpisz liczbę ≥ 0</span>
+      }
+    </label>
+  </div>
+
+  <label class="filter-field">
+    <span class="filter-label">Liczba pokoi</span>
+    <mat-select
+      class="filter-control filter-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="minNumberOfRooms"
+      placeholder="Dowolna"
+    >
+      @for (option of roomOptions(); track option.label) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </label>
+
+  <label class="filter-field">
+    <span class="filter-label">Typ nieruchomości</span>
+    <mat-select
+      class="filter-control filter-mat-select"
+      panelClass="filter-select-panel"
+      formControlName="propertyType"
+    >
+      @for (option of propertyTypeOptions(); track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </label>
+
+  <button mat-flat-button type="submit" class="cta-button cta-button-primary search-submit">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search</mat-icon>
+    <span>Pokaż wyniki</span>
+  </button>
+</form>

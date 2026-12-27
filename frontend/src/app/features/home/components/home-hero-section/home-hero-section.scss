@@ -173,6 +173,14 @@
   opacity: 0.78;
 }
 
+.hero-search-form {
+  position: absolute;
+  bottom: 2.5rem;
+  left: var(--app-page-padding);
+  width: min(79vw, 70rem);
+  z-index: 5;
+}
+
 @media (max-width: 1100px) {
   .hero-section {
     grid-template-columns: 1fr 1fr;
@@ -180,6 +188,10 @@
 
   .hero-content {
     padding-right: 2rem;
+  }
+
+  .hero-search-form {
+    width: calc(100% - var(--app-page-padding) * 2);
   }
 }
 
@@ -197,6 +209,13 @@
   .hero-visual {
     margin: 0 var(--app-page-padding);
     min-height: 27rem;
+  }
+
+  .hero-search-form {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: -1.8rem var(--app-page-padding) 2rem;
   }
 }
 
