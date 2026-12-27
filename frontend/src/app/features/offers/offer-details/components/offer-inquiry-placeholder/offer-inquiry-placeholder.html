@@ -1,0 +1,28 @@
+<mat-card class="inquiry-card" appearance="outlined">
+  <div class="inquiry-header">
+    <div class="inquiry-avatar" aria-hidden="true">
+      <mat-icon fontSet="material-symbols-outlined">real_estate_agent</mat-icon>
+    </div>
+    <div class="inquiry-meta">
+      <p class="inquiry-eyebrow">Zapytanie o ofertę</p>
+      <h2 class="inquiry-title">Oferta N-{{ offerId() }}</h2>
+      <p class="inquiry-subtitle">Estate Connect</p>
+    </div>
+  </div>
+
+  <a mat-flat-button class="cta-button cta-button-primary inquiry-primary-cta" routerLink="/contact">
+    Skontaktuj się w sprawie oferty
+  </a>
+
+  <div class="inquiry-divider">
+    <span>lub zapytaj o nieruchomość</span>
+  </div>
+
+  <div class="inquiry-slot" aria-label="Miejsce na formularz zapytania o ofertę">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">mail</mat-icon>
+    <strong class="inquiry-slot-title">Formularz zapytania w przygotowaniu</strong>
+    <p class="inquiry-slot-text">
+      W tym miejscu pojawi się formularz zapytania o ofertę N-{{ offerId() }}.
+    </p>
+  </div>
+</mat-card>

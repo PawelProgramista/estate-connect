@@ -1,4 +1,4 @@
-<mat-card class="offer-card" appearance="outlined">
+<mat-card class="offer-card" appearance="outlined" (click)="onViewDetails()">
   <div class="offer-media">
     @if (offer().imageUrl; as imageUrl) {
       <img [src]="imageUrl" [alt]="offer().title" class="offer-media-image" loading="lazy" />
@@ -38,11 +38,16 @@
       }
     </div>
 
-    <button type="button" mat-stroked-button class="offer-cta" (click)="onViewDetails()">
+    <a
+      mat-stroked-button
+      class="offer-cta"
+      [routerLink]="['/offers', offer().id]"
+      (click)="$event.stopPropagation()"
+    >
       <span>Zobacz szczegóły</span>
       <mat-icon iconPositionEnd fontSet="material-symbols-outlined" aria-hidden="true">
         north_east
       </mat-icon>
-    </button>
+    </a>
   </div>
 </mat-card>

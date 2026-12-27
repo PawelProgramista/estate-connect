@@ -1,0 +1,52 @@
+<article class="details-content">
+  <header class="offer-header">
+    <div class="offer-header-main">
+      <p class="offer-id">ID: N-{{ offer().id }}</p>
+      <h1 class="offer-title">{{ offer().title }}</h1>
+      <p class="offer-address">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">location_on</mat-icon>
+        <span>{{ fullAddress() }}</span>
+      </p>
+    </div>
+
+    <div class="offer-header-price">
+      <p class="offer-price">{{ offer().price | number: '1.0-0' }} zł</p>
+      @if (pricePerSqm(); as sqmPrice) {
+        <p class="offer-price-sqm">{{ sqmPrice | number: '1.0-0' }} zł/m²</p>
+      }
+    </div>
+  </header>
+
+  <dl class="params-grid" aria-label="Parametry nieruchomości">
+    <div class="param-item">
+      <dt class="param-label">Powierzchnia</dt>
+      <dd class="param-value">{{ offer().area | number: '1.0-2' }} m²</dd>
+    </div>
+
+    <div class="param-item">
+      <dt class="param-label">Liczba pokoi</dt>
+      <dd class="param-value">{{ offer().numberOfRooms }}</dd>
+    </div>
+
+    <div class="param-item">
+      <dt class="param-label">Rodzaj nieruchomości</dt>
+      <dd class="param-value">{{ propertyTypeLabel() }}</dd>
+    </div>
+
+    <div class="param-item">
+      <dt class="param-label">Cena za m²</dt>
+      <dd class="param-value">
+        @if (pricePerSqm(); as sqmPrice) {
+          {{ sqmPrice | number: '1.0-0' }} zł/m²
+        } @else {
+          —
+        }
+      </dd>
+    </div>
+  </dl>
+
+  <section class="description-section" aria-labelledby="offer-description-heading">
+    <h2 id="offer-description-heading" class="section-heading">O nieruchomości</h2>
+    <p class="offer-description">{{ offer().description }}</p>
+  </section>
+</article>

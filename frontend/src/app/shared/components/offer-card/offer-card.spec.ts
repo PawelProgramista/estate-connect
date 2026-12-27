@@ -1,13 +1,19 @@
 import { registerLocaleData } from '@angular/common';
 import localePolish from '@angular/common/locales/pl';
-import { LOCALE_ID } from '@angular/core';
+import { Component, LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { Offer } from '../../../features/offers/offer.model';
 import { OfferCard } from './offer-card';
 
 registerLocaleData(localePolish);
 
+@Component({ template: '' })
+class DummyOfferDetailsPage {}
+
 describe('OfferCard', () => {
+  let router: Router;
+
   const mockOffer: Offer = {
     id: 1,
     title: 'Nowoczesne mieszkanie z balkonem',
@@ -27,8 +33,13 @@ describe('OfferCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OfferCard],
-      providers: [{ provide: LOCALE_ID, useValue: 'pl' }],
+      providers: [
+        provideRouter([{ path: 'offers/:id', component: DummyOfferDetailsPage }]),
+        { provide: LOCALE_ID, useValue: 'pl' },
+      ],
     }).compileComponents();
+
+    router = TestBed.inject(Router);
   });
 
   it('should create', () => {
@@ -55,5 +66,32 @@ describe('OfferCard', () => {
     );
     expect(normalizedText(cardEl.textContent)).toContain('54,5 m²');
     expect(cardEl.textContent).toContain('3 pok.');
+  });
+
+  it('should navigate to /offers/:id when clicking the card', async () => {
+    const fixture = TestBed.createComponent(OfferCard);
+    fixture.componentRef.setInput('offer', mockOffer);
+    fixture.detectChanges();
+
+    const cardEl: HTMLElement = fixture.nativeElement;
+    cardEl.querySelector<HTMLElement>('.offer-card')!.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/offers/1');
+  });
+
+  it('should navigate to /offers/:id when clicking the details link', async () => {
+    const fixture = TestBed.createComponent(OfferCard);
+    fixture.componentRef.setInput('offer', mockOffer);
+    fixture.detectChanges();
+
+    const cardEl: HTMLElement = fixture.nativeElement;
+    const detailsLink = cardEl.querySelector<HTMLAnchorElement>('.offer-cta')!;
+    expect(detailsLink.getAttribute('href')).toBe('/offers/1');
+
+    detailsLink.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/offers/1');
   });
 });

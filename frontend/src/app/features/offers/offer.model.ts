@@ -13,6 +13,10 @@ export function isPropertyType(value: string): value is PropertyType {
   return PROPERTY_TYPES.includes(value as PropertyType);
 }
 
+export function calculatePricePerSqm(price: number, area: number): number | null {
+  return area > 0 ? Math.round(price / area) : null;
+}
+
 export interface Offer {
   id: number;
   title: string;

@@ -1,0 +1,63 @@
+<div class="offer-details-page">
+  <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+    <a routerLink="/">Strona główna</a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a routerLink="/offers">Oferty</a>
+    @if (offer(); as currentOffer) {
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">N-{{ currentOffer.id }}</span>
+    }
+  </nav>
+
+  @if (isLoading()) {
+    <div class="details-state" role="status" aria-live="polite">
+      <mat-spinner diameter="48" />
+      <p>Ładowanie szczegółów oferty...</p>
+    </div>
+  } @else if (errorKind() === 'not-found') {
+    <section class="details-state" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">search_off</mat-icon>
+      <h1 class="state-title">Nie znaleziono takiej oferty</h1>
+      <p class="state-description">
+        Oferta o podanym identyfikatorze nie istnieje lub została usunięta.
+      </p>
+      <a mat-flat-button class="cta-button cta-button-primary" routerLink="/offers">
+        Wróć do katalogu ofert
+      </a>
+    </section>
+  } @else if (errorKind() === 'error') {
+    <section class="details-state details-state-error" role="alert">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">error_outline</mat-icon>
+      <h1 class="state-title">Nie udało się pobrać oferty</h1>
+      <p class="state-description">
+        Wystąpił błąd podczas ładowania szczegółów oferty. Spróbuj ponownie później.
+      </p>
+      <div class="state-actions">
+        <button
+          type="button"
+          mat-flat-button
+          class="cta-button cta-button-primary retry-button"
+          (click)="onRetry()"
+        >
+          Spróbuj ponownie
+        </button>
+        <a mat-stroked-button class="cta-button cta-button-secondary" routerLink="/offers">
+          Wróć do ofert
+        </a>
+      </div>
+    </section>
+  } @else if (offer(); as currentOffer) {
+    <app-offer-details-media [offer]="currentOffer" />
+
+    <div class="details-layout">
+      <div class="details-main">
+        <app-offer-details-content [offer]="currentOffer" />
+        <app-offer-details-location [offer]="currentOffer" />
+      </div>
+
+      <aside class="details-sidebar" aria-label="Zapytanie o ofertę">
+        <app-offer-inquiry-placeholder [offerId]="currentOffer.id" />
+      </aside>
+    </div>
+  }
+</div>

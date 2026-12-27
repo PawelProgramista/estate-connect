@@ -1,0 +1,132 @@
+.offer-details-page {
+  width: 100%;
+  padding: 1.5rem var(--app-page-padding) clamp(4.5rem, 7vw, 6.5rem);
+  box-sizing: border-box;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.72rem;
+  color: var(--mat-sys-on-surface-variant);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 160ms ease;
+
+    &:hover {
+      color: var(--app-navy);
+    }
+  }
+}
+
+.breadcrumb-sep {
+  opacity: 0.45;
+}
+
+.breadcrumb-current {
+  color: var(--app-navy);
+  font-weight: 500;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21.5rem;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+  margin-top: clamp(2.25rem, 3.5vw, 3.25rem);
+}
+
+.details-main {
+  min-width: 0;
+}
+
+.details-sidebar {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.details-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+  text-align: center;
+  background: var(--mat-sys-surface-container-lowest);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-icon {
+    font-size: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--app-navy);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.details-state-error mat-icon {
+  color: var(--mat-sys-error);
+}
+
+.state-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  color: var(--app-navy);
+}
+
+.state-description {
+  max-width: 30rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .details-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .offer-details-page {
+    padding-top: 1rem;
+  }
+
+  .details-layout {
+    margin-top: 1.5rem;
+  }
+
+  .state-actions {
+    flex-direction: column;
+    width: 100%;
+
+    button,
+    a {
+      width: 100%;
+    }
+  }
+}

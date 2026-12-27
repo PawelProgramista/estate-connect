@@ -1,0 +1,15 @@
+<section class="location-section" aria-labelledby="offer-location-heading">
+  <h2 id="offer-location-heading" class="location-heading">Lokalizacja</h2>
+  <p class="location-subtitle">{{ cityDistrict() }} — {{ offer().street }}</p>
+
+  <div class="location-map">
+    <div class="location-pin" aria-hidden="true">
+      <mat-icon fontSet="material-symbols-outlined">location_on</mat-icon>
+    </div>
+
+    <mat-card class="location-badge" appearance="outlined">
+      <strong class="location-badge-title">{{ cityDistrict() }}</strong>
+      <span class="location-badge-street">{{ offer().street }}</span>
+    </mat-card>
+  </div>
+</section>
