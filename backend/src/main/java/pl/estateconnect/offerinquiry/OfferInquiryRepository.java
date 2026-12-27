@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface OfferInquiryRepository extends JpaRepository<OfferInquiry, Long> {
+    boolean existsByOfferId(Long offerId);
 }

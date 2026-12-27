@@ -14,9 +14,19 @@ public final class OfferSpecifications {
     }
 
     public static Specification<Offer> withFilter(OfferFilterRequest filter) {
+        return withFilter(filter, true);
+    }
+
+    public static Specification<Offer> withAdminFilter(OfferFilterRequest filter) {
+        return withFilter(filter, false);
+    }
+
+    private static Specification<Offer> withFilter(OfferFilterRequest filter, boolean activeOnly) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
-            predicates.add(cb.equal(root.get("status"), OfferStatus.ACTIVE));
+            if (activeOnly) {
+                predicates.add(cb.equal(root.get("status"), OfferStatus.ACTIVE));
+            }
 
             if (filter == null) {
                 return cb.and(predicates.toArray(Predicate[]::new));

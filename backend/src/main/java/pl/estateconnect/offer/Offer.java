@@ -62,6 +62,7 @@ public class Offer {
     private Instant createdAt;
 
     @Column()
+    @Setter
     private String imageUrl;
 
     @Enumerated(EnumType.STRING)
