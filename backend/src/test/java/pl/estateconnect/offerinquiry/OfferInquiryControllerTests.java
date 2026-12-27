@@ -4,9 +4,12 @@ package pl.estateconnect.offerinquiry;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import pl.estateconnect.admin.SecurityConfig;
+import pl.estateconnect.error.GlobalExceptionHandler;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.mockito.ArgumentMatchers.any;
@@ -17,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(OfferInquiryController.class)
+@Import({SecurityConfig.class, GlobalExceptionHandler.class})
 class OfferInquiryControllerTests {
 
     @Autowired
@@ -26,7 +30,7 @@ class OfferInquiryControllerTests {
     private OfferInquiryService offerInquiryService;
 
     @Test
-    void shouldCreateOfferInquiryForValidRequest() throws Exception {
+    void shouldCreateOfferInquiryWithoutCsrfToken() throws Exception {
         String validRequestBody = """
                 {
                   "fullName": "Jan Kowalski",
@@ -50,7 +54,7 @@ class OfferInquiryControllerTests {
     }
 
     @Test
-    void shouldReturnFieldErrorsForInvalidRequest() throws Exception {
+    void shouldReturnFieldErrorsForInvalidRequestWithoutCsrfToken() throws Exception {
         String invalidRequestBody = """
                 {
                   "fullName": "",
