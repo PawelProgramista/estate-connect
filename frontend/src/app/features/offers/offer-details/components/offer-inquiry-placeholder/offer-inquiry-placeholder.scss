@@ -1,0 +1,129 @@
+@use '@angular/material' as mat;
+
+.inquiry-card {
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: 0.875rem,
+      outlined-outline-color: var(--mat-sys-outline-variant),
+      outlined-container-color: var(--mat-sys-surface-container-lowest),
+    )
+  );
+
+  padding: 1.75rem;
+  box-shadow: var(--app-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inquiry-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.inquiry-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-beige-soft);
+  color: var(--app-navy);
+
+  mat-icon {
+    font-size: 1.4rem;
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.inquiry-meta {
+  min-width: 0;
+}
+
+.inquiry-eyebrow {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.68rem;
+}
+
+.inquiry-title {
+  margin: 0.15rem 0 0;
+  color: var(--app-navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.inquiry-subtitle {
+  margin: 0.1rem 0 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.72rem;
+}
+
+.inquiry-primary-cta {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.84rem;
+}
+
+.inquiry-divider {
+  position: relative;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--mat-sys-on-surface-variant);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--mat-sys-outline-variant);
+  }
+
+  span {
+    position: relative;
+    padding: 0 0.65rem;
+    background: var(--mat-sys-surface-container-lowest);
+  }
+}
+
+.inquiry-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--mat-sys-outline-variant);
+  border-radius: 0.625rem;
+  background: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface-variant);
+
+  mat-icon {
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--app-navy);
+    opacity: 0.7;
+  }
+}
+
+.inquiry-slot-title {
+  color: var(--app-navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.inquiry-slot-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}

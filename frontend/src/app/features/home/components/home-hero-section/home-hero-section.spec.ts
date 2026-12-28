@@ -22,6 +22,6 @@ describe('HomeHeroSection', () => {
     const el: HTMLElement = fixture.nativeElement;
     expect(fixture.componentInstance).toBeTruthy();
     expect(el.textContent).toContain('Znajdź miejsce,');
-    expect(el.querySelector('app-home-search-form')).toBeTruthy();
+    expect(el.querySelector('app-offer-search-form')).toBeTruthy();
   });
 });

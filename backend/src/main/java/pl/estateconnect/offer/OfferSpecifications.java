@@ -28,6 +28,12 @@ public final class OfferSpecifications {
                         filter.city().trim().toLowerCase(Locale.ROOT)
                 ));
             }
+            if (StringUtils.hasText(filter.district())) {
+                predicates.add(cb.equal(
+                        cb.lower(root.get("district")),
+                        filter.district().trim().toLowerCase(Locale.ROOT)
+                ));
+            }
             if (filter.propertyType() != null) {
                 predicates.add(cb.equal(root.get("propertyType"), filter.propertyType()));
             }
