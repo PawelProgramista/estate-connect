@@ -4,6 +4,7 @@ import { adminAuthGuard } from './features/admin/admin-auth.guard';
 import { AdminLoginPage } from './features/admin/admin-login/admin-login';
 import { ContactPage } from './features/contact/contact';
 import { HomePage } from './features/home/home';
+import { OfferDetailsPage } from './features/offers/offer-details/offer-details';
 import { OffersPage } from './features/offers/offers';
 import { SellPage } from './features/sell/sell';
 
@@ -16,6 +17,10 @@ export const routes: Routes = [
   {
     path: 'offers',
     component: OffersPage,
+  },
+  {
+    path: 'offers/:id',
+    component: OfferDetailsPage,
   },
   {
     path: 'admin/login',

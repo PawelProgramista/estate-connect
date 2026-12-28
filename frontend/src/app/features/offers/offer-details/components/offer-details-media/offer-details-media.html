@@ -1,0 +1,21 @@
+<div class="media-frame">
+  @if (imageUrl(); as url) {
+    <img [src]="url" [alt]="offer().title" class="media-image" />
+  } @else {
+    <div
+      class="media-placeholder"
+      role="img"
+      [attr.aria-label]="'Brak zdjęcia dla oferty: ' + offer().title"
+    >
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">home_work</mat-icon>
+      <span>Brak zdjęcia nieruchomości</span>
+    </div>
+  }
+
+  <div class="media-badges">
+    <span class="media-badge">{{ propertyTypeLabel() }}</span>
+    @if (isSold()) {
+      <span class="media-badge media-badge-sold">Sprzedana</span>
+    }
+  </div>
+</div>
