@@ -1,6 +1,4 @@
-package pl.estateconnect.admin;
-
-import pl.estateconnect.propertysubmission.ContactMethod;
+package pl.estateconnect.propertysubmission;
 
 import java.math.BigDecimal;
 import java.time.Instant;

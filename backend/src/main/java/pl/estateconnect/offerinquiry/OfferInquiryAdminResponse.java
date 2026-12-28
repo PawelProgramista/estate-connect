@@ -1,4 +1,4 @@
-package pl.estateconnect.admin;
+package pl.estateconnect.offerinquiry;
 
 import java.time.Instant;
 
