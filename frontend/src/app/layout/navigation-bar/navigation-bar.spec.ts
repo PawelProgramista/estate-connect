@@ -12,8 +12,10 @@ describe('NavigationBar', () => {
       imports: [NavigationBar],
       providers: [
         provideRouter([
+          { path: '', component: DummyPage },
           { path: 'offers', component: DummyPage },
           { path: 'sell', component: DummyPage },
+          { path: 'about', component: DummyPage },
           { path: 'contact', component: DummyPage },
         ]),
       ],
@@ -38,8 +40,10 @@ describe('NavigationBar', () => {
     }));
 
     expect(desktopLinks).toEqual([
-      { text: 'Oferty', href: '/offers' },
+      { text: 'Strona główna', href: '/' },
+      { text: 'Oferty nieruchomości', href: '/offers' },
       { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'O nas', href: '/about' },
       { text: 'Kontakt', href: '/contact' },
     ]);
     expect(navElement.querySelector('a[href="/admin"]')).toBeNull();
@@ -70,9 +74,12 @@ describe('NavigationBar', () => {
       href: el.getAttribute('href'),
     }));
     expect(mobileLinks).toEqual([
-      { text: 'Oferty', href: '/offers' },
+      { text: 'Strona główna', href: '/' },
+      { text: 'Oferty nieruchomości', href: '/offers' },
       { text: 'Sprzedaj nieruchomość', href: '/sell' },
+      { text: 'O nas', href: '/about' },
       { text: 'Kontakt', href: '/contact' },
+      { text: 'Dodaj swoją nieruchomość', href: '/sell' },
     ]);
 
     const firstMobileLink = navElement.querySelector(
