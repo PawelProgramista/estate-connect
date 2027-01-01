@@ -36,8 +36,7 @@ class OfferControllerTests {
 
     @Test
     void shouldReturnActiveOffersWithoutFilterParameters() throws Exception {
-        OfferFilterRequest expectedFilter =
-                new OfferFilterRequest(null, null, null, null, null, null, null, null);
+        OfferFilterRequest expectedFilter = new OfferFilterRequest(null, null, null, null, null, null, null, null);
         OfferDto offer = sampleOfferDto();
         when(offerService.findActiveOffers(expectedFilter)).thenReturn(List.of(offer));
 
@@ -51,8 +50,7 @@ class OfferControllerTests {
 
     @Test
     void shouldSetXsrfTokenCookieWhenGettingOffers() throws Exception {
-        OfferFilterRequest expectedFilter =
-                new OfferFilterRequest(null, null, null, null, null, null, null, null);
+        OfferFilterRequest expectedFilter = new OfferFilterRequest(null, null, null, null, null, null, null, null);
         when(offerService.findActiveOffers(expectedFilter)).thenReturn(List.of());
 
         mockMvc.perform(get("/api/offers"))
@@ -67,7 +65,7 @@ class OfferControllerTests {
     void shouldBindFilterParametersAndReturnMatchingOffers() throws Exception {
         OfferFilterRequest expectedFilter = new OfferFilterRequest(
                 "Gdańsk",
-                null,
+                "Śródmieście",
                 PropertyType.APARTMENT,
                 new BigDecimal("300000"),
                 new BigDecimal("700000"),
@@ -79,6 +77,7 @@ class OfferControllerTests {
 
         mockMvc.perform(get("/api/offers")
                         .param("city", "Gdańsk")
+                        .param("district", "Śródmieście")
                         .param("propertyType", "APARTMENT")
                         .param("minPrice", "300000")
                         .param("maxPrice", "700000")
