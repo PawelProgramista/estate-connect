@@ -1,3 +1,4 @@
+
 package pl.estateconnect.propertysubmission;
 
 import org.springframework.stereotype.Component;
@@ -18,5 +19,22 @@ public class PropertySubmissionMapper {
                 .message(propertySubmissionRequest.message())
                 .contactConsent(propertySubmissionRequest.contactConsent())
                 .build();
+    }
+
+    public PropertySubmissionAdminResponse toAdminResponse(PropertySubmission submission) {
+        return new PropertySubmissionAdminResponse(
+                submission.getId(),
+                submission.getFullName(),
+                submission.getPhone(),
+                submission.getEmail(),
+                submission.getCity(),
+                submission.getPropertyAddress(),
+                submission.getArea(),
+                submission.getNumberOfRooms(),
+                submission.getPreferredContactMethod(),
+                submission.getMessage(),
+                submission.isContactConsent(),
+                submission.getCreatedAt()
+        );
     }
 }
